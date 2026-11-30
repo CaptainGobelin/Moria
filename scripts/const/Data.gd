@@ -1281,7 +1281,7 @@ var spellDescriptions = {
 		"Also restores 100 fatigue."
 	],
 	SP_FROST_NOVA: [
-		"Creates a ring of frost around you. Deals frost damage and inflicts [IMMOBILE] for %%TURNS_1.",
+		"Creates a ring of frost around you. Deals frost damage and inflicts [IMMOBILILIZED] for %%TURNS_1.",
 		"",
 		"%%D_DMG_2 at range 2.",
 		"Increases range to 3."
@@ -1443,7 +1443,7 @@ var spellDescriptions = {
 		"25% chance to deflect."
 	],
 	SP_FLAMESKIN : [
-		"Surrounds you with an aura of magic fire (range 2). It deals 1 fire damage every turn to creatures and %%DMG_2 to a melee attacker.",
+		"Surrounds you with an aura of magic fire. Melee attackers take %%DMG_2.",
 		"",
 		"Lasts %%TURNS_2.",
 		"Adds * to your fire resistance."
@@ -1451,11 +1451,11 @@ var spellDescriptions = {
 	SP_FREED_MOVE : [
 		"Frees you to effects that can restrain your actions and makes you immune to them. Lasts %%TURNS_2.",
 		"",
-		"Immune to [SLOW], [IMMOBILIZED] and [PARALYZED].",
+		"Immune to [SLOWED], [IMMOBILIZED] and [PARALYZED].",
 		"Also immune to [TERROR]."
 	],
 	SP_PROTECT_POISON : [
-		"Protects you against poison damage. Lasts %%TURNS_2. Also cures [POISONNED] when cast.",
+		"Protects you against poison damage. Lasts %%TURNS_2. Also cures [POISONED] when cast.",
 		"",
 		"Adds * to your poison resistance.",
 		"You are immune to poison damage."
@@ -1618,68 +1618,69 @@ const monsterStatuses = {
 
 const statusesDescriptions = {
 	STATUS_SLEEP: [
-		"You fell into a magical slumber. You cannot act but any damage will wake you up."
+		"You felt into a magical slumber. You cannot act, but any damage will wake you up."
 	],
 	STATUS_TERROR: [
-		"A deep fear and distress prevent you to move. You cannot act."
+		"A deep fear and distress grips you. You cannot act."
 	],
 	STATUS_BLIND: [
-		"Your vision is dimished drastically. You have a -1 penalty to your HIT dice rolls and your range is reduced to 3."
+		"Your vision is severly reduced. You have a -1 to hit rolls and your range is reduced to 3."
 	],
 	STATUS_PARALYZED: [
 		"Your muscles don't respond to your commands. You cannot act."
 	],
 	STATUS_VULNERABLE: [
-		"Your defences are breached. Any attack will bypass your PROT."
+		"Your defenses are breached. Any attack will bypass your PROT."
 	],
 	STATUS_POISON: [
-		"You are sick and suffer 1 poison damage/rank each 5 turns."
+		"You are poisoned and take 1 poison damage per rank every 5 turns."
 	],
 	STATUS_IMMOBILE: [
-		"You are kept on place, you cannot move."
+		"You are held in place and cannot move."
 	],
 	STATUS_CURSE: [
-		"A baleful curse hangs over you, you have a -2 penalty to all you save rolls."
+		"A baleful curse hangs over you: -1 to all save rolls.",
+		"A baleful curse hangs over you: -2 to all save rolls."
 	],
 	STATUS_FUMBLE: [
-		"The threads of your destiny are torned. All odds are against you, you will roll a 1 with dice every time."
+		"The threads of your destiny are torn. Every die you roll is a 1."
 	],
 	STATUS_NO_HEAL: [
-		"You feel sickly, you cannot recover HP by any means."
+		"You feel sickly and cannot recover HP by any means."
 	],
 	
 	STATUS_LIGHT: [
-		"A floating glow follows you, enlighting your surroundings. It grants you +1 range.",
-		"A floating glow follows you, enlighting your surroundings. It grants you +1 range and +1 to perception rolls.",
+		"A floating glow follows you, lighting your surroundings. It grants you +1 range.",
+		"A floating glow follows you, lighting your surroundings. It grants you +1 range and +1 to perception rolls.",
 	],
 	STATUS_DETECT_EVIL: [
-		"You detect the negative aura of evil enemies (%%EVIL_TIP). They appear on you map.",
-		"You detect the negative aura of evil enemies (%%EVIL_TIP). They appear on you map and they gain [Vulnerable] (you ignore their protection).",
+		"You detect the negative aura of evil enemies (%%EVIL_TIP). They appear on your map.",
+		"You detect the negative aura of evil enemies (%%EVIL_TIP). They appear on your map and they become [VULNERABLE] (you ignore their protection).",
 	],
 	STATUS_REVEAL_TRAPS: [
 		"All traps appear on your map, and you reveal them when they are in sight."
 	],
 	STATUS_LOCATE_OBJECTS: [
-		"All items and chests appear on wour map."
+		"All items and chests appear on xour map."
 	],
 	STATUS_BLESSED: [
-		"A sacred blessing stands upon your, protecting yourself against spells. It grants you +1 to all save rolls."
+		"A sacred blessing protects you against spells, granting +1 to all save rolls."
 	],
 	STATUS_SHIELD: [
-		"A magical shield protects you against attacks. It will absorb as much incoming damage as its rank."
+		"A magical shield protects you against attacks. It absorbs incoming damage ip to its rank."
 	],
 	STATUS_MAGE_ARMOR: [
-		"A protective force surrounds you and replace your armor. Set your AC to 4 if it's lower.",
-		"A protective force surrounds you and replace your armor. Set your AC to 5 if it's lower.",
-		"A protective force surrounds you and replace your armor. Set your AC to 6 if it's lower.",
+		"A protective force surrounds you and replaces your armor. Set your AC to 4 if it is lower.",
+		"A protective force surrounds you and replaces your armor. Set your AC to 5 if it is lower.",
+		"A protective force surrounds you and replaces your armor. Set your AC to 6 if it is lower.",
 	],
 	STATUS_ARMOR_OF_FAITH: [
-		"A shimmering field surrounds you and protect you. It grants +1 AC.",
-		"A shimmering field surrounds you and protect you. It grants +1 AC and +2 Prot."
+		"A shimmering field surrounds you and protects you. It grants +1 AC.",
+		"A shimmering field surrounds you and protects you. It grants +1 AC and +2 Prot."
 	],
 	STATUS_PROTECT_EVIL: [
-		"You are protected aginst spells cast evil creatures (%%EVIL_TIP). You gains +1 to save rolls against such spells.",
-		"You are protected aginst spells cast evil creatures (%%EVIL_TIP). You gains +2 to save rolls against such spells.",
+		"You are protected aginst spells cast evil creatures (%%EVIL_TIP). You gain +1 to save rolls against such spells.",
+		"You are protected aginst spells cast evil creatures (%%EVIL_TIP). You gain +2 to save rolls against such spells.",
 	],
 	STATUS_SANCTUARY: [
 		"You are protected by a divine barrier preventing any attack against you. The shield disappears if you attack, drink a potion or cast a spell.",
@@ -1691,7 +1692,7 @@ const statusesDescriptions = {
 		"Your form fades from view, you are invisible to others."
 	],
 	STATUS_MIRROR_IMAGES: [
-		"You surrounded by illusions (1 per status rank) of youself, fooling your enemies. Each attack or spell targeting you has 50% to destroy an illusion instead of you."
+		"You are surrounded by illusions of yourself (1 per rank). Each attack or spell aimed at you has 50% chances of hitting an illusion instead."
 	],
 	STATUS_HOLY_BLADE: [
 		"Your weapon is imbued with sacred powers, it adds 1d4 radiant damage to your attacks.",
@@ -1702,7 +1703,7 @@ const statusesDescriptions = {
 		"Your weapon is imbued with magic fire, it adds 1d6 fire damage to your attacks.",
 	],
 	STATUS_REVEAL_WEAKNESS: [
-		"You third eye is opened, allowing you to distinguish the true nature of enemies. You ignore their resistances."
+		"You third eye is open, allowing you to distinguish the true nature of enemies. You ignore their resistances."
 	],
 	STATUS_REVEAL_HIDDEN: [
 		"You can feel nearby hidden secrets. All secret doors appear on your map."
@@ -1711,18 +1712,18 @@ const statusesDescriptions = {
 		"Your vision is enhanced, you have +1 to your hit rolls and you are immune to [BLIND]."
 	],
 	STATUS_FIRE_AURA: [
-		"You are surrounded by fire, creatures at range 1 suffers 1 fire damage per turn, attacker suffers 1d4 fire damage."
+		"You are surrounded by fire: melee attackers take 1d4 fire damage."
 	],
 	STATUS_FREED_MOVE: [
-		"You are magically protected against [SLOW], [IMMOBILIZED] and [PARALYZED].",
-		"You are magically protected against [SLOW], [IMMOBILIZED], [PARALYZED] and [TERROR].",
+		"You are magically protected against [SLOWED], [IMMOBILIZED] and [PARALYZED].",
+		"You are magically protected against [SLOWED], [IMMOBILIZED], [PARALYZED] and [TERROR].",
 	],
 	STATUS_SPIRIT_GUARD: [
-		"You are protected by the spirits fo your ancestors, creatures at range 1 suffers 1d4 radiant damage per turn. "
+		"You are protected by the spirits fo your ancestors: creatures at range 1 take 1d4 radiant damage each turn. "
 	],
 	STATUS_PROTECT_FIRE: [
-		"You are protected against fire damage, grants * in Fire resistance.",
-		"You are heavily protected against fire damage, grants ** in Fire resistance.",
+		"You are protected against fire damage: +* in fire resistance.",
+		"You are heavily protected against fire damage: +** in fire resistance.",
 	],
 	STATUS_PROTECT_POISON: [
 		"You are protected against poison damage, grants * in Poison resistance.",
@@ -1733,7 +1734,7 @@ const statusesDescriptions = {
 		"You are protected against any normal or magical projectiles.",
 	],
 	STATUS_REGENERATE: [
-		"Healing energies flows through your body. You regain 1HP/rank each turn."
+		"Healing energy flows through your body. You regain 1 HP per rank each turn."
 	],
 	
 	STATUS_PROTECTED: [
@@ -1754,7 +1755,7 @@ const statusPrefabs = {
 	STATUS_TERROR: 			["Terror", 			0, null, null, STATUS_TERROR, null, null, false, false, true],
 	STATUS_BLIND: 			["Blind", 			15, null, null, STATUS_BLIND, null, null, false, false, true],
 	STATUS_PARALYZED: 		["Paralyzed", 		16, null, null, STATUS_PARALYZED, null, null, false, false, true],
-	STATUS_VULNERABLE:		["Vulenrable", 		17, null, null, STATUS_VULNERABLE, null, null, false, false, true],
+	STATUS_VULNERABLE:		["Vulnerable", 		17, null, null, STATUS_VULNERABLE, null, null, false, false, true],
 	STATUS_POISON: 			["Poisoned", 		4, null, null, STATUS_POISON, null, null, false, false, true],
 	STATUS_IMMOBILE: 		["Immobilized", 	20, null, null, STATUS_IMMOBILE, null, null, false, false, true],
 	STATUS_CURSE: 			["Cursed", 			2, null, null, STATUS_CURSE, null, null, false, false, true],
@@ -1787,7 +1788,7 @@ const statusPrefabs = {
 	STATUS_REPEL_MISSILES: 	["Deflect projectiles", 34, null, null, STATUS_REPEL_MISSILES, null, null, false, true, true],
 	STATUS_REGENERATE: 		["Regenerate", 		94, null, null, STATUS_REGENERATE, null, null, false, true, true],
 	
-	STATUS_BRILLANCE: 		["Brillance", 		56, null, null, STATUS_BRILLANCE, null, null, false, true, true],
+	STATUS_BRILLANCE: 		["Brilliance", 		56, null, null, STATUS_BRILLANCE, null, null, false, true, true],
 	STATUS_ENRAGED: 		["Enraged", 		73, null, null, STATUS_ENRAGED, null, null, false, true, true],
 	
 	STATUS_TROLL_RAGE: 		["Troll rage", 		73, null, null, STATUS_ENRAGED, null, null, false, true, true],
