@@ -65,7 +65,7 @@ func enchantsList(item, full: bool = false) -> String:
 					result += ": " + Data.enchantDescriptions[e]
 	if result == "":
 		return NO_ENCHANTS
-	return result
+	return SpellDescription.replacePlaceholders(result, -1)
 
 func fill(id: int):
 	var des = ""
