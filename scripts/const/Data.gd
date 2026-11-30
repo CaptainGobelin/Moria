@@ -170,7 +170,7 @@ const SK_THI = 10
 
 const skillDescriptions = {
 	SK_COMBAT: [
-		"Combat skill improve your accuracy when fighting and allow you to wield more powerful weapons and shields.",
+		"Combat skill improves your accuracy when fighting and allows you to wield more powerful weapons and shields.",
 		"+1 to hit",
 		"Unlock simple weapons",
 		"+1 to hit",
@@ -178,7 +178,7 @@ const skillDescriptions = {
 		"+1 to hit"
 	],
 	SK_ARMOR: [
-		"Armor skill allows you to wear more protective amors and helms.",
+		"Armor skill allows you to wear more protective amor and helmets.",
 		"Unlock padded armors",
 		"Unlock leather armors",
 		"Unlock scale armors",
@@ -187,66 +187,66 @@ const skillDescriptions = {
 	],
 	SK_EVOC: [
 		"Evocation spells are offensive or healing spells.",
-		"Learn a lvl 1 spell",
+		"Learn a level 1 spell",
 		"Spells improve to rank 2",
-		"Learn a lvl 2 spell",
+		"Learn a level 2 spell",
 		"Spells improve to rank 3",
-		"Learn a lvl 3 spell"
+		"Learn a level 3 spell"
 	],
 	SK_ENCH: [
-		"Enchantment spells alters the reality to impair enemies or improve your capacities.",
-		"Learn a lvl 1 spell",
+		"Enchantment spells bend reality to impair enemies or improve your capacities.",
+		"Learn a level 1 spell",
 		"Spells improve to rank 2",
-		"Learn a lvl 2 spell",
+		"Learn a level 2 spell",
 		"Spells improve to rank 3",
-		"Learn a lvl 3 spell"
+		"Learn a level 3 spell"
 	],
 	SK_DIV: [
-		"Divination spells reveal the unknown and disturbe your enemies' mind.",
-		"Learn a lvl 1 spell",
+		"Divination spells reveal the unknown and disturbe your enemies' minds.",
+		"Learn a level 1 spell",
 		"Spells improve to rank 2",
-		"Learn a lvl 2 spell",
+		"Learn a level 2 spell",
 		"Spells improve to rank 3",
-		"Learn a lvl 3 spell"
+		"Learn a level 3 spell"
 	],
 	SK_ABJ: [
-		"Abjuration seplls protect yourself against attacks and spells.",
-		"Learn a lvl 1 spell",
+		"Abjuration seplls protect you against attacks and spells.",
+		"Learn a level 1 spell",
 		"Spells improve to rank 2",
-		"Learn a lvl 2 spell",
+		"Learn a level 2 spell",
 		"Spells improve to rank 3",
-		"Learn a lvl 3 spell"
+		"Learn a level 3 spell"
 	],
 	SK_CONJ: [
-		"Conjuration spells invokes servants or items and elements to hurts your enemies.",
-		"Learn a lvl 1 spell",
+		"Conjuration spells summon servants, items and elements to harm your enemies.",
+		"Learn a level 1 spell",
 		"Spells improve to rank 2",
-		"Learn a lvl 2 spell",
+		"Learn a level 2 spell",
 		"Spells improve to rank 3",
-		"Learn a lvl 3 spell"
+		"Learn a level 3 spell"
 	],
 	SK_PHY: [
 		"Physics skill improves your resistance to attacks and spells.",
 		"+1 to PHY save rolls",
-		"+2 HP/lvl, * rPoison",
+		"+2 HP/level, * rPoison",
 		"+1 to PHY save rolls",
 		"Potion effect +50%, * rFire",
 		"+1 to PHY save rolls"
 	],
 	SK_WIL: [
-		"Willpower skill sharpens your mind to resist to mind attacks and improve your spells.",
+		"Willpower skill sharpens your mind against mental attacks and improves your spells.",
 		"+1 to WIL save rolls",
-		"Immune to sleep\n      +1 to your spells DC",
+		"Immune to sleep\n      +1 to your spell DC",
 		"+1 to WIL save rolls",
-		"Immune to terror\n      +1 to your spells DC",
+		"Immune to terror\n      +1 to your spell DC",
 		"+1 to WIL save rolls"
 	],
 	SK_PER: [
 		"Perception skill allows you to detect traps, secret doors and treasures.",
 		"+1 to perception rolls",
-		"Improve loot quality by 15%",
+		"15% chance of better loot",
 		"+1 to perception rolls",
-		"Improve loot quality by 15%",
+		"30% chance of better loot",
 		"+1 to perception rolls"
 	],
 	SK_THI: [
