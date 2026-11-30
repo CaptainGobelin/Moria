@@ -47,9 +47,9 @@ func blank():
 static func replacePlaceholders(toReplace: String, id: int) -> String:
 	var d = toReplace
 	if Data.spellDamages.has(id):
-		d = d.replace("%%DMG_1", dmgToStr(Data.spellDamages[id][0]) + " damages")
-		d = d.replace("%%DMG_2", dmgToStr(Data.spellDamages[id][1]) + " damages")
-		d = d.replace("%%DMG_3", dmgToStr(Data.spellDamages[id][2]) + " damages")
+		d = d.replace("%%DMG_1", dmgToStr(Data.spellDamages[id][0]) + " damage")
+		d = d.replace("%%DMG_2", dmgToStr(Data.spellDamages[id][1]) + " damage")
+		d = d.replace("%%DMG_3", dmgToStr(Data.spellDamages[id][2]) + " damage")
 		d = d.replace("%%DMGN_1", dmgToStr(Data.spellDamages[id][0], false))
 		d = d.replace("%%DMGN_2", dmgToStr(Data.spellDamages[id][1], false))
 		d = d.replace("%%DMGN_3", dmgToStr(Data.spellDamages[id][2], false))
@@ -95,7 +95,7 @@ static func dmgToStr(array: Array, showType: bool = true):
 	return String(array[0]) + "d" + String(array[1]) + bonus + type
 
 static func rangeContact():
-	return "a creature at melee"
+	return "an adjacent creature"
 
 static func rangeLine():
 	return "all creatures on a line"
@@ -114,17 +114,17 @@ static func rangeSelf():
 
 static func dmgDescription(dmg: Array):
 	var dmgStr = dmgToStr(dmg)
-	return "Deals " + dmgStr + " damages"
+	return "Deals " + dmgStr + " damage"
 
 static func dmgIncrease(dmg: Array):
 	var dmgStr = dmgToStr(dmg, false)
-	return "Increases damages to " + dmgStr
+	return "Increases damage to " + dmgStr
 
 static func saveHalf():
-	return "A succeded saving throw halves the damages."
+	return "A succeeded saving throw halves the damage."
 
 static func saveNegates():
-	return "A succeded saving throw negates all effects."
+	return "A succeeded saving throw negates all effects."
 
 static func turns(turns: int):
 	return String(turns) + " turns"
@@ -140,9 +140,9 @@ static func getSpellSave(type: int, saveCap: int):
 		Data.SAVE_NO:
 			return "No saving throw"
 		Data.SAVE_PHY:
-			return "PHY save DD " + String(saveCap)
+			return "PHY save DC " + String(saveCap)
 		Data.SAVE_WIL:
-			return "WIL save DD " + String(saveCap)
+			return "WIL save DC " + String(saveCap)
 
 static func getSpellSchool(spell: int):
 	var level = Data.spells[spell][Data.SP_LVL]
@@ -159,4 +159,4 @@ static func getSpellSchool(spell: int):
 			return "Conjuration spell level " + String(level)
 
 static func evilTip():
-	return "undeads and demons"
+	return "undead and demons"
