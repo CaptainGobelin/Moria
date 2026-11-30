@@ -389,6 +389,7 @@ func loadUI(dict: Dictionary):
 	Ref.ui.diary.append_bbcode(dict["diary"])
 	Ref.ui.monsterPanelList.fillList()
 	Ref.ui.statusBar.refreshStatuses(Ref.character)
+	Ref.ui.diaryContent = dict["diary"]
 
 func saveLevelBuffer() -> Dictionary:
 	return {
