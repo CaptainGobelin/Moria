@@ -101,16 +101,16 @@ static func rangeLine():
 	return "all creatures on a line"
 
 static func rangeTarget():
-	return "to a creature at range"
+	return "a creature at range"
 
 static func rangeTargetArea(area: int):
-	return "to a target and all creatures at range " + String(area)
+	return "a target and all creatures at range " + String(area)
 
 static func rangeArea(area: int):
-	return "to all creatures at range " + String(area)
+	return "all creatures at range " + String(area)
 
 static func rangeSelf():
-	return "to yourself"
+	return "yourself"
 
 static func dmgDescription(dmg: Array):
 	var dmgStr = dmgToStr(dmg)
