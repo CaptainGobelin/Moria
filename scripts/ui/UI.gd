@@ -141,7 +141,7 @@ func writeXpGain(xp: int):
 	lastPrinted = "writeXpGain"
 
 func writeLevelUp(level: int, hp: int, skp: int, feat: int):
-	write(color("You reach level " + String(level) + " !", "green"))
+	write(color("You reach level " + String(level) + "!", "green"))
 	var msg = "You gain " + String(hp) + " HP"
 	if feat == 1:
 		msg += ", " + String(skp) + " skill point and you can choose a feat."
@@ -210,19 +210,19 @@ func writeMonsterCastSpell(entityName: String, spell: String):
 	lastPrinted = "writeMonsterCastSpell"
 
 func writeNoSpell(spell: String):
-	write("You cannot cast " + spell + " anymore until you rest.")
+	write("You can't cast " + spell + " again until you rest.")
 	lastPrinted = "writeNoSpell"
 
 func writeCharacterSavingThrowSuccess():
-	write("You succeed your saving throw.")
+	write("You succeed on your saving throw.")
 	lastPrinted = "writeCharacterSavingThrowSuccess"
 
 func writeSavingThrowSuccess(entityName: String):
-	write(entityName + " succeed its saving throw.")
+	write(entityName + " succeed on its saving throw.")
 	lastPrinted = "writeSavingThrowSuccess"
 
 func writeNoGoingBack():
-	write("A shadow force blocks the way. There is no going back...")
+	write("A shadowy force blocks the way. There is no going back...")
 	lastPrinted = "writeNoGoingBack"
 
 func askToChangeFloor():
@@ -254,23 +254,23 @@ func writeChestUnlocked():
 	lastPrinted = "writeChestUnlocked"
 
 func writeLockpickSuccess(rolled: int):
-	var msg = "You successfully pick the lock ! (rolled "
+	var msg = "You pick the lock! (rolled "
 	msg +=  String(rolled) + ")"
 	write(color(msg, "green"))
 	lastPrinted = "writeLockpickSuccess"
 
 func writeLockpickFailure(rolled: int):
-	var msg = "You fail your atempt and the lockpick broke ! (rolled "
+	var msg = "You fail, and your lockpick breaks! (rolled "
 	msg +=  String(rolled) + ")"
 	write(color(msg, "red"))
 	lastPrinted = "writeLockpickFailure"
 
 func noLockpicksChest():
-	write("The chest is locked and you don't have any lockpicks to pick it.")
+	write("The chest is locked and you have no lockpicks.")
 	lastPrinted = "noLockpicksChest"
 
 func noLockpicksDoor():
-	write("The door is locked and you don't have any lockpicks to pick it.")
+	write("The door is locked and you have no lockpicks.")
 	lastPrinted = "noLockpicksDoor"
 
 func writeNoLockedDoor():
@@ -278,31 +278,31 @@ func writeNoLockedDoor():
 	lastPrinted = "writeNoLockedDoor"
 
 func writeSearch():
-	write("You look for hidden secrets around you...")
+	write("You search your surroundings...")
 	lastPrinted = "writeSearch"
 
 func writeHiddenDoorDetected():
-	write(color("You detect a hidden door !", "yellow"))
+	write(color("You find a secret door!", "yellow"))
 	lastPrinted = "writeHiddenDoorDetected"
 
 func writeHiddenTrapDetected(name: String):
-	write(color("You detect " + Utils.addArticle(name) + " !", "yellow"))
+	write(color("You detect " + Utils.addArticle(name) + "!", "yellow"))
 	lastPrinted = "writeHiddenTrapDetected"
 
 func writeNoLoot():
-	write("Nothing to pick here.")
+	write("Nothing to pick up here.")
 	lastPrinted = "writeNoLoot"
 
 func writePickupLoot(item: String, count: int):
-	write("You pick " + Utils.addArticle(item, count) + ".")
+	write("You pick up " + Utils.addArticle(item, count) + ".")
 	lastPrinted = "writePickupLoot"
 
 func writeBuyLoot(item: String, count: int, price: int):
-	write(color("You buy " + Utils.addArticle(item, count) + " for " + String(price) + " golds.", "yellow"))
+	write(color("You buy " + Utils.addArticle(item, count) + " for " + String(price) + " gold.", "yellow"))
 	lastPrinted = "writeBuyLoot"
 
 func writeNoMoney():
-	write("You don't have enough golds for that.")
+	write("You don't have enough gold for that.")
 	lastPrinted = "writeNoMoney"
 
 func writeAskToBuy(price: int):
@@ -310,7 +310,7 @@ func writeAskToBuy(price: int):
 	lastPrinted = "writeAskToBuy"
 
 func writeNoSkp():
-	write("You don't have any remaining skill point.")
+	write("You have no skill points left.")
 	lastPrinted = "writeNoSkp"
 
 func writeNoMastery():
@@ -318,7 +318,7 @@ func writeNoMastery():
 	lastPrinted = "writeNoMastery"
 
 func writeTriggerTrap(name: String):
-	write(color("You trigger " + Utils.addArticle(name) + " !", "yellow"))
+	write(color("You trigger " + Utils.addArticle(name) + "!", "yellow"))
 	lastPrinted = "writeTriggerTrap"
 
 func writeCharacterStrike(name: String, hit: int, ca: int):
@@ -340,16 +340,16 @@ func writeCharacterMiss(name: String, hit: int, ca: int):
 	lastPrinted = "writeCharacterMiss"
 
 func writeDeflectCharacter():
-	var msg = "The projectile was deflected by your spell."
+	var msg = "Your spell deflects the projectile."
 	write(msg)
 	lastPrinted = "writeDeflectCharacter"
 
 func writeCharacterHitImage():
-	write("You destroyed an illusion !")
+	write("You destroy an illusion!")
 	lastPrinted = "writeCharacterHitImage"
 
 func writeCharacterTakeHit(dmg: int):
-	write(color("You suffer " + String(dmg) + " damages.", "red"))
+	write(color("You take " + String(dmg) + " damage.", "red"))
 	lastPrinted = "writeCharacterTakeHit"
 
 func writeCharacterHeal(dmg: int):
@@ -379,22 +379,22 @@ func writeMonsterMiss(name: String, target: String, hit: int, ca: int):
 	lastPrinted = "writeMonsterMiss"
 
 func writeDeflectMonster(name: String):
-	var msg = "The projectile was deflected by the " + name + "'s spell."
+	var msg = "The " + name + "'s spell deflects the projectile."
 	write(msg)
 	lastPrinted = "writeDeflectMonster"
 
 func writeMonsterHitImage(name: String):
-	var msg = "The " + name + " destroyed an illusion !"
+	var msg = "The " + name + " destroys an illusion!"
 	write(msg)
 	lastPrinted = "writeMonsterHitImage"
 
 func writeMonsterTakeHit(name: String, dmg: int):
-	var msg = "The " + name + " suffers " + String(dmg) + " damages."
+	var msg = "The " + name + " takes " + String(dmg) + " damage."
 	write(color(msg, "yellow"))
 	lastPrinted = "writeMonsterTakeHit"
 
 func writeMonsterHeal(name: String, dmg: int):
-	write("The " + name + " regain " + String(dmg) + " HP.")
+	write("The " + name + " regains " + String(dmg) + " HP.")
 	lastPrinted = "writeMonsterHeal"
 
 func writeMonsterDie(name: String):
@@ -406,7 +406,7 @@ func writeQuaffedPotion(potion: String):
 	lastPrinted = "writeQuaffedPotion"
 
 func writeMonsterQuaffedPotion(entityName: String, potion: String):
-	write(entityName + " quaffes the " + potion + ".")
+	write(entityName + " quaffs the " + potion + ".")
 	lastPrinted = "writeMonsterQuaffedPotion"
 
 func writeRemoveSleep():
@@ -418,7 +418,7 @@ func writeMonsterRemoveSleep(entityName: String):
 	lastPrinted = "writeMonsterRemoveSleep"
 
 func noTarget():
-	write("There is no targets at range for this.")
+	write("There is no targets in range for this.")
 	lastPrinted = "noTarget"
 
 func writeWishChoice():
@@ -436,34 +436,34 @@ const ST_PARALYSIS = "paralyzed"
 const ST_TERROR = "terrorized"
 
 func writeCannotAct(status: String):
-	var msg = "You are " + status + ", you cannot act."
+	var msg = "You are " + status + " and you cannot act."
 	write(color(msg, "red"))
 	lastPrinted = "writeCannotAct"
 
 func writeCannotMove():
-	write(color("You are immobilized, you cannot move.", "red"))
+	write(color("You are immobilized and you cannot move.", "red"))
 	lastPrinted = "writeCannotMove"
 
 func writeSancturayBreak():
-	write("You broke your sanctuary !")
+	write("Your sanctuary fades!")
 	lastPrinted = "writeSancturayBreak"
 
 func askForRest(rests: int):
-	var msg = "You can rest " + String(rests)
+	var msg = "You have " + String(rests)
 	if rests == 1:
-		msg += " time."
+		msg += " rest left."
 	else:
-		msg += " times."
-	msg += " Do you want to rest here? (Y/n)"
+		msg += " rests left."
+	msg += " Rest here? (Y/n)"
 	write(msg)
 	lastPrinted = "askForRest"
 
 func noMoreRest():
-	write("You cannot rest anymore.")
+	write("You have no rest left.")
 	lastPrinted = "noMoreRest"
 
 func writeNoSafeRest():
-	write("Some hostile creatures lurk in the shadows. You cannot rest here.")
+	write("Hostile creatures lurk nearby. You cannot rest here.")
 	lastPrinted = "writeNoSafeRest"
 
 func writeRested():
@@ -471,11 +471,11 @@ func writeRested():
 	lastPrinted = "writeRested"
 
 func writeCannotEquipWeapon():
-	write("You don't have enough fighting skill to equip this.")
+	write("You don't have enough Combat skill to equip this.")
 	lastPrinted = "writeCannotEquipWeapon"
 
 func writeNoArmorSkill():
-	write("You don't have enough armor skill to equip this.")
+	write("You don't have enough Armor skill to equip this.")
 	lastPrinted = "writeNoArmorSkill"
 
 func writeWishResult(items: Array):
@@ -489,7 +489,7 @@ func writeWishResult(items: Array):
 			list.append(Utils.addArticle(item[GLOBAL.IT_NAME], item[GLOBAL.IT_SPEC]))
 		else:
 			list.append(Utils.addArticle(item[GLOBAL.IT_NAME], items.size()))
-	msg += Utils.makeList(list) + " appeared at your feet."
+	msg += Utils.makeList(list) + " appear at your feet."
 	write(msg)
 	lastPrinted = "writeWishResult"
 
@@ -500,15 +500,15 @@ func writeAskAutopilotTarget(choices: Array):
 	lastPrinted = "writeAskAutopilotTarget"
 
 func writeNoAutopilotTargets():
-	write("No destinations for autopilot found yet.")
+	write("No autopilot destinations found yet.")
 	lastPrinted = "writeNoAutopilotTargets"
 
 func writeNoAutopilotMonsters():
-	write("You cannot use autopilot there are enemies on sight.")
+	write("You cannot use autopilot while there are enemies in sight.")
 	lastPrinted = "writeNoAutopilotMonsters"
 
 func writeNoAutoexploreMonsters():
-	write("You cannot use auto-explore there are enemies on sight.")
+	write("You cannot use auto-explore while there are enemies in sight.")
 	lastPrinted = "writeNoAutoexploreMonsters"
 
 func writeNoAutoexplore():
