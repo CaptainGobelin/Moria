@@ -791,7 +791,7 @@ const potionDescriptions = {
 	PO_STONESKIN_1 : "Grants [Stoneskin III] (+3 to protection) for 15 turns.",
 	PO_INVISIBILITY : "Grants [Lesser invisible] for 25 turns or until you attack, throw or cast a spell.",
 	PO_WOUNDS : "Replenishes all you HP and cure a random injury.",
-	PO_MIGHT : "Grants [Enraged] (double weapon damages but cannot cast spells and -2 to WIL saves) for 10 turns.",
+	PO_MIGHT : "Grants [Enraged] (double weapon damage but cannot cast spells and -2 to WIL saves) for 10 turns.",
 	PO_BRILLANCE_1 : "Grants [Brillance I] (level 1 spells costs no uses) for 3 turns.",
 }
  
@@ -840,7 +840,7 @@ const scrollDescriptions = {
 	SC_REVEAL: "All hidden doors appears on your map. Lasts %%TURNS_2.",
 	SC_ANIMALS: "Conjures 1d2+1 wolves to fight by your side. Lasts until rest.",
 	SC_LESSER_ACQ: "Creates a weapon, an armor, a scroll, a potion or golds from nothing.",
-	SC_MIRROR_IMAGE: "Creates 3 illusions of yourself around you to fool your enemies. Every attack or spell has 50 % chances to hit an illusion instead of you. Lasts until rest."
+	SC_MIRROR_IMAGE: "Creates 3 illusions of yourself around you to fool your enemies. Every attack or spell has 50% chance to hit an illusion instead of you. Lasts until rest."
 }
  
 var scrollsByRarity = {}
@@ -1031,7 +1031,7 @@ const enchantDescriptions = {
 	ENCH_LIFE_DRAIN: "Each kill grants you 1 HP.",
 	ENCH_IMP_MAGIC_MIS: "Each projectile of magic missile deals 1 more damage.",
 	ENCH_EMP_ENCH: "+1 to your enchantment spells DC.",
-	ENCH_DESTRUCTION: "+1 damage dice to evocation spells but they cost two uses per cast.",
+	ENCH_DESTRUCTION: "+1 damage dice to evocation spells but they cost 2 uses per cast.",
 #	ENCH_PROTECTION: "+1 AC.",
 	ENCH_ESCAPE: "Grants [Invisible] for 5 turns when droping low life.",
 #	ENCH_PARALYZE: "Inflicts [Paralyzed] for 3 turns on a failed PHY saving throw DC 3.",
@@ -1039,7 +1039,7 @@ const enchantDescriptions = {
 	ENCH_VENOM_1: "Apply [Poison II] on hit for 10 turns, no saving throw (%%_POISON_TIP).",
 	ENCH_PIERCING: "Ignore 2 protection.",
 	ENCH_SHOCK_1: "Deals 1d4 lightning damage.",
-	ENCH_GOBLIN: "+1 to hit and +1 damages against goblins and hobgoblins.",
+	ENCH_GOBLIN: "+1 to hit and +1 damage against goblins and hobgoblins.",
 	ENCH_HOLY_1: "1d4 radiant damage against evil creatures (%%_EVIL_TIP).",
 #	ENCH_PRECISION: "+1 to Hit rolls.",
 }
@@ -1233,19 +1233,19 @@ var spellDescriptions = {
 		"Fires 4 projectiles."
 	],
 	SP_ELECTRIC_GRASP: [
-		"Deals electrical damages to %%CONTACT.",
+		"Deals shock damage to %%CONTACT.",
 		"%%D_DMG_1.",
-		"Also inflicts [PARALYZED] the target for two turns.",
+		"Also inflicts [PARALYZED] the target for 2 turns.",
 		"%%INC_DMG_3."
 	],
 	SP_HEAL: [
 		"Conjures healing energies to cure your wounds.",
-		"Heals you for %%DMGN_1 damages.",
+		"Heals you for %%DMGN_1 HP.",
 		"Increases healing to %%DMGN_2.",
 		"Increases healing to %%DMGN_3."
 	],
 	SP_SMITE: [
-		"Conjures a beam of sunlight to inflict radiant damages to %%LINE.",
+		"Conjures a beam of sunlight that deals radiant damage to %%LINE.",
 		"%%D_DMG_1.",
 		"%%INC_DMG_2.",
 		"%%INC_DMG_3."
@@ -1257,38 +1257,38 @@ var spellDescriptions = {
 		"%%INC_DMG_3."
 	],
 	SP_BURN_HANDS: [
-		"Deals fire damages to all creatures in a 3-range cone in front of you.",
+		"Deals fire damage to all creatures in a cone in front of you (range 3).",
 		"",
 		"%%D_DMG_2.",
 		"%%INC_DMG_3."
 	],
 	SP_LIGHT_BOLT: [
-		"Deals electrical damages to a creature at range and bounce to another creature.",
+		"Deals shock damage to a creature at range, then bounces to another creature.",
 		"",
 		"%%D_DMG_2.",
-		"Bounce a second time."
+		"Bounces a second time."
 	],
 	SP_REPEL_EVIL: [
-		"Deals radiant damages to all evil creatures (%%EVIL_TIP) at range 3.",
+		"Deals radiant damage to all evil creatures (%%EVIL_TIP) at range 3.",
 		"",
 		"%%D_DMG_2.",
 		"Also inflicts [TERROR] for %%TURNS_3."
 	],
 	SP_CURE_WOUNDS: [
-		"Accelerate your natural healing to cure your injuries.",
+		"Accelerates your natural healing to cure your injuries.",
 		"",
 		"Heals a random injury.",
-		"Also restore 100 fatigue."
+		"Also restores 100 fatigue."
 	],
 	SP_FROST_NOVA: [
-		"Creates a ring of frost around you. Deals frost damages and inflicts [IMMOBILE] for %%TURNS_1.",
+		"Creates a ring of frost around you. Deals frost damage and inflicts [IMMOBILE] for %%TURNS_1.",
 		"",
 		"%%D_DMG_2 at range 2.",
 		"Increases range to 3."
 	],
 	SP_SLEEP: [
 		"Forces a creature to fall asleep. Any damage will break the spell.",
-		"Inflicts [SLEEP] for %%TURNS_1 to a creature at range.",
+		"Inflicts [SLEEP] on %%TARGET for %%TURNS_1.",
 		"Also targets all creatures at range 1.",
 		"Also targets all creatures at range 3."
 	],
@@ -1299,7 +1299,7 @@ var spellDescriptions = {
 		"%%USES_3."
 	],
 	SP_BLESS: [
-		"Bless you with divine energy to improve all your save rolls.",
+		"Blesses you with divine energy to improve all your save rolls.",
 		"+1 to all save rolls for %%TURNS_1.",
 		"Lasts for %%TURNS_2.",
 		"Lasts until rest.",
@@ -1313,47 +1313,47 @@ var spellDescriptions = {
 	SP_LIGHT: [
 		"Surrounds you with a floating light that follows you for %%TURNS_1.",
 		"Grants +1 range.",
-		"Grants +1 perception rolls.",
+		"Grants +1 to perception rolls.",
 		"Lasts until rest.",
 	],
 	SP_NEGATE_ENER: [
-		"Dissipate one magical spell to targets and banish conjured creatures. Deals %%DMG_1 if a status is dispelled.",
+		"Dispels one magical spell from each target and banishes conjured creatures. Deals %%DMG_1 if a status is dispelled.",
 		"",
-		"Targets all creatures in range 3.",
-		"Targets all creatures in range 5.",
+		"Targets %%AREA.",
+		"Targets %%AREA.",
 	],
 	SP_MIRROR_IMAGES: [
-		"Creates illusions of yourself around you to fool your enemies. Every attack or spell has 50 % chances to hit an illusion instead of you. Lasts until rest.",
+		"Creates illusions of yourself around you to fool your enemies. Every attack or spell has 50% chance to hit an illusion instead of you. Lasts until rest.",
 		"",
 		"Creates 3 illusions.",
 		"Creates 4 illusions.",
 	],
 	SP_HOLY_BLADE: [
-		"Imbues your weapon with sacred powers to add radiant damages to your attacks. Lasts %%TURNS_1.",
+		"Imbues your weapon with sacred powers to add radiant damage to your attacks. Lasts %%TURNS_1.",
 		"",
-		"+%%DMG_2 damages.",
-		"+%%DMG_3 damages.",
+		"+%%DMG_2 damage.",
+		"+%%DMG_3 damage.",
 	],
 	SP_CURSE: [
-		"Curse your enemies, they have -2 to all their save rolls. Target one creature at range and all surrounding creatures at range 3. Lasts %%TURNS_2.",
+		"Curses %%TH_TARGET_AREA: they get a penalty to all save rolls. Lasts %%TURNS_2.",
 		"",
-		"Targets have -1 to the save roll.",
-		"Targets have -2 to the save roll.",
+		"-1 to all save rolls.",
+		"-2 to all save rolls.",
 	],
 	SP_FIRE_BLADE: [
-		"Surrounds your weapon with a magic flame to add fire damages to your attacks. Lasts %%TURNS_1.",
+		"Surrounds your weapon with a magic flame to add fire damage to your attacks. Lasts %%TURNS_1.",
 		"",
-		"+%%DMG_2 damages.",
-		"+%%DMG_3 damages.",
+		"+%%DMG_2 damage.",
+		"+%%DMG_3 damage.",
 	],
 	SP_BLIND: [
-		"Causes the target to become blind (reduce range to 3 and -1 to hit rolls) for %%TURNS_1.",
+		"Blinds the target (range reduced to 3, -1 to hit rolls) for %%TURNS_1.",
 		"Targets %%TARGET.",
 		"Also targets all creatures at range 1.",
 		"Also targets all creatures at range 3.",
 	],
 	SP_MIND_SPIKE: [
-		"Reaches another creature's mind to deals magic damages.",
+		"Reaches into another creature's mind to deals magic damage.",
 		"%%D_DMG_1.",
 		"%%INC_DMG_2.",
 		"%%INC_DMG_3."
@@ -1361,7 +1361,7 @@ var spellDescriptions = {
 	SP_DETECT_EVIL: [
 		"Detects all evil creatures (%%EVIL_TIP) on the current floor. No saving throw.",
 		"Lasts %%TURNS_1.",
-		"Inflicts [VULNERABLE] (ignore Prot) to revealed creatures.",
+		"Inflicts [VULNERABLE] (you ignore their Prot) to revealed creatures.",
 		"%%USES_3."
 	],
 	SP_REVEAL_TRAPS: [
@@ -1371,16 +1371,16 @@ var spellDescriptions = {
 		"%%USES_3."
 	],
 	SP_LOCATE_OBJECTS: [
-		"Reveals all items and chests on the current floor. Lasts for the whole floor.",
+		"Reveals all items and chests on the current floor. Lasts until you leave the floor.",
 		"%%USES_1.",
 		"%%USES_2.",
 		"%%USES_3."
 	],
 	SP_SHIELD: [
-		"Protects you with an invisible barrier that absorbs incoming damages. Lasts %%TURNS_1.",
-		"Absorbs 10 damages.",
-		"Absorbs 15 damages.",
-		"Absorbs 20 damages."
+		"Protects you with an invisible barrier that absorbs incoming damage. Lasts %%TURNS_1.",
+		"Absorbs 10 damage.",
+		"Absorbs 15 damage.",
+		"Absorbs 20 damage."
 	],
 	SP_REVEAL_WEAK: [
 		"Allows you to see the true nature of creatures. You ignore their resistances. Lasts %%TURNS_2.",
@@ -1389,19 +1389,19 @@ var spellDescriptions = {
 		"%%USES_3."
 	],
 	SP_REVEAL_HIDDEN: [
-		"All hidden doors appears on your map.",
+		"Reveal all secret doors on your map.",
 		"",
 		"%%USES_2.",
 		"%%USES_3."
 	],
 	SP_BLINK: [
-		"Teleports yourself to a near random place.",
+		"Teleports you to a random nearby spot.",
 		"",
 		"%%USES_2.",
 		"%%USES_3."
 	],
 	SP_TRUE_STRIKE: [
-		"Improves your aim, grants +1 to Hit rolls and you are immune to [BLIND] for %%TURNS_2.",
+		"Improves your aim: +1 to hit rolls and immunity to [BLIND] for %%TURNS_2.",
 		"",
 		"%%USES_2.",
 		"%%USES_3."
@@ -1414,60 +1414,60 @@ var spellDescriptions = {
 	],
 	SP_MAGE_ARMOR: [
 		"Creates a magical field of force that replaces your armor. Lasts until rest.",
-		"Set your AC to 4.",
-		"Set your AC to 5.",
-		"Set your AC to 6."
+		"Sets your AC to 4.",
+		"Sets your AC to 5.",
+		"Sets your AC to 6."
 	],
 	SP_ARMOR_OF_FAITH: [
-		"Invokes divine forces to protect you during %%TURNS_1.",
-		"Grants +1 CA.",
+		"Invokes divine forces to protect you for %%TURNS_1.",
+		"Grants +1 AC.",
 		"Grants +2 Protection.",
 		"Lasts until rest."
 	],
 	SP_PROTECTION_FROM_EVIL: [
-		"Protects you from spells casted by evil creatures (%%EVIL_TIP). Lasts %%TURNS_1.",
+		"Protects you from spells cast by evil creatures (%%EVIL_TIP). Lasts %%TURNS_1.",
 		"Grants +1 to all save rolls.",
 		"Lasts %%TURNS_2.",
 		"Increases bonus to +2."
 	],
 	SP_SANCTUARY: [
-		"Prevent any creatures to harm you until you attack, drink a potion or cast a spell.",
+		"Prevents all creatures from harming you until you attack, drink a potion or cast a spell.",
 		"Lasts %%TURNS_1.",
 		"You can drink potions.",
 		"You can cast spells on yourself."
 	],
 	SP_REPEL_MISS: [
-		"Creates a invisible field around you. It may deflect every missile targeting you (not spells). Lasts until rest.",
+		"Creates an invisible field around you that may deflect missiles aimed at you (not spells). Lasts until rest.",
 		"",
-		"15% chances to deflect.",
-		"25% chances to deflect."
+		"15% chance to deflect.",
+		"25% chance to deflect."
 	],
 	SP_FLAMESKIN : [
-		"Surrounds you with a 2-range aura of magic fire. It deals 1 fire damage every turn to creatures and %%DMG_2 to a melee attacker.",
+		"Surrounds you with an aura of magic fire (range 2). It deals 1 fire damage every turn to creatures and %%DMG_2 to a melee attacker.",
 		"",
-		"Lasts %%TURNS_2",
+		"Lasts %%TURNS_2.",
 		"Adds * to your fire resistance."
 	],
 	SP_FREED_MOVE : [
-		"Frees and immunes you to effects that can restrain your actions. Lasts %%TURNS_2.",
+		"Frees you to effects that can restrain your actions and makes you immune to them. Lasts %%TURNS_2.",
 		"",
 		"Immune to [SLOW], [IMMOBILIZED] and [PARALYZED].",
 		"Also immune to [TERROR]."
 	],
 	SP_PROTECT_POISON : [
-		"Protects you against the poison damages. Lasts %%TURNS_2. Also cure [POISONNED] status on cast.",
+		"Protects you against poison damage. Lasts %%TURNS_2. Also cures [POISONNED] when cast.",
 		"",
 		"Adds * to your poison resistance.",
-		"You are immune to poison damages."
+		"You are immune to poison damage."
 	],
 	SP_PROTECT_FIRE : [
-		"Protects you against the fire damages. Increases your fire resistance and maximum fire resistance. Lasts %%TURNS_2.",
+		"Protects you against fire damage. Increases your fire resistance and maximum fire resistance. Lasts %%TURNS_2.",
 		"",
 		"Adds * to your fire resistance.",
 		"Adds * to your maximum fire resistance."
 	],
 	SP_ACID_SPLASH: [
-		"Creates a magic arrow that inflicts acid damages to a target at range. It bypasses protection and resistances.",
+		"Hurls a magic arrow that inflicts acid damage to %%TARGET. It bypasses protection and resistances.",
 		"%%D_DMG_1.",
 		"%%INC_DMG_2.",
 		"%%INC_DMG_3."
@@ -1480,30 +1480,30 @@ var spellDescriptions = {
 	],
 	SP_SPIRITUAL_HAMMER: [
 		"Conjures an animated hammer that will fight your enemies.",
-		"Convokes a hammer for %%TURNS_1.",
+		"Summons a hammer for %%TURNS_1.",
 		"Improves the hammer.",
 		"Improves the hammer."
 	],
 	SP_LESSER_AQUIREMENT: [
 		"Creates a small object from nothing.",
-		"Creates a weapon, an armor, a scroll, a potion or golds.",
+		"Creates a weapon, a piece of armor, a scroll, a potion or gold.",
 		"Improves object quality.",
 		"Improves object quality."
 	],
 	SP_STONE_MUD: [
-		"Transmutes all stone-made object on a line into a pile of mud.",
+		"Turns all stone objects on a line into mud.",
 		"",
 		"%%USES_2.",
 		"%%USES_3."
 	],
 	SP_POISON_CLOUD: [
-		"Creates a cloud of deadly gas that will float on a 2-range wide area around the target. Lasts %%TURNS_2.",
+		"Creates a cloud of deadly gas around the target (range 2). Lasts %%TURNS_2.",
 		"",
 		"%%D_DMG_2 per turn.",
 		"%%INC_DMG_3 per turn."
 	],
 	SP_GUADRIAN_SPIRITS: [
-		"Creates a sacred aura of conjured spirits around you dealing %%DMG_1 every turn.",
+		"Creates a sacred aura of conjured spirits around you dealing %%DMG_1 to creatures every turn.",
 		"",
 		"Lasts %%TURNS_2.",
 		"Lasts %%TURNS_3."
@@ -1512,17 +1512,17 @@ var spellDescriptions = {
 		"Animates skeletons to fight for you. Lasts until rest.",
 		"",
 		"Animates 2 skeletons.",
-		"Animates an additionnal archer skeleton."
+		"Animates an additional archer skeleton."
 	],
 	
 	SP_ZOMBIE_SCREAM: "screams at",
 	SP_SPIDER_BITE: "bites",
 	SP_SNAKE_CONSTRICT: "constricts",
-	SP_LEECH_BITE: "vampirizes",
+	SP_LEECH_BITE: "drains",
 	
 	SP_TROLL_NET: "throws a net at",
-	SP_TROLL_STUN: "stikes a mighty blow unpon",
-	SP_TROLL_RAGE: "enrages",
+	SP_TROLL_STUN: "strikes a mighty blow at",
+	SP_TROLL_RAGE: "flies into a rage",
 }
 
 const spellsPerSchool: Dictionary = {}
@@ -1633,19 +1633,19 @@ const statusesDescriptions = {
 		"Your defences are breached. Any attack will bypass your PROT."
 	],
 	STATUS_POISON: [
-		"Your are sick and suffer 1 poison damage/rank each 5 turns."
+		"You are sick and suffer 1 poison damage/rank each 5 turns."
 	],
 	STATUS_IMMOBILE: [
-		"Your are kept on place, you cannot move."
+		"You are kept on place, you cannot move."
 	],
 	STATUS_CURSE: [
-		"A baleful curse hangs over you, you have a -2 malus to all you save rolls."
+		"A baleful curse hangs over you, you have a -2 penalty to all you save rolls."
 	],
 	STATUS_FUMBLE: [
 		"The threads of your destiny are torned. All odds are against you, you will roll a 1 with dice every time."
 	],
 	STATUS_NO_HEAL: [
-		"You feel maladive, you cannot recover HP by any means."
+		"You feel sickly, you cannot recover HP by any means."
 	],
 	
 	STATUS_LIGHT: [
@@ -1653,8 +1653,8 @@ const statusesDescriptions = {
 		"A floating glow follows you, enlighting your surroundings. It grants you +1 range and +1 to perception rolls.",
 	],
 	STATUS_DETECT_EVIL: [
-		"You detect the negative aura of evil enemies (undeads and demons). They appear on you map.",
-		"You detect the negative aura of evil enemies (undeads and demons). They appear on you map and they gain [Vulnerable] (you ignore their protection).",
+		"You detect the negative aura of evil enemies (%%EVIL_TIP). They appear on you map.",
+		"You detect the negative aura of evil enemies (%%EVIL_TIP). They appear on you map and they gain [Vulnerable] (you ignore their protection).",
 	],
 	STATUS_REVEAL_TRAPS: [
 		"All traps appear on your map, and you reveal them when they are in sight."
@@ -1666,7 +1666,7 @@ const statusesDescriptions = {
 		"A sacred blessing stands upon your, protecting yourself against spells. It grants you +1 to all save rolls."
 	],
 	STATUS_SHIELD: [
-		"A magical shield protects you against attacks. It will absorb as much incoming damages as its rank."
+		"A magical shield protects you against attacks. It will absorb as much incoming damage as its rank."
 	],
 	STATUS_MAGE_ARMOR: [
 		"A protective force surrounds you and replace your armor. Set your AC to 4 if it's lower.",
@@ -1678,8 +1678,8 @@ const statusesDescriptions = {
 		"A shimmering field surrounds you and protect you. It grants +1 AC and +2 Prot."
 	],
 	STATUS_PROTECT_EVIL: [
-		"You are protected aginst spells casted evil creatures (%%EVIL_TIP). You gains +1 to save rolls against such spells.",
-		"You are protected aginst spells casted evil creatures (%%EVIL_TIP). You gains +2 to save rolls against such spells.",
+		"You are protected aginst spells cast evil creatures (%%EVIL_TIP). You gains +1 to save rolls against such spells.",
+		"You are protected aginst spells cast evil creatures (%%EVIL_TIP). You gains +2 to save rolls against such spells.",
 	],
 	STATUS_SANCTUARY: [
 		"You are protected by a divine barrier preventing any attack against you. The shield disappears if you attack, drink a potion or cast a spell.",
@@ -1694,12 +1694,12 @@ const statusesDescriptions = {
 		"You surrounded by illusions (1 per status rank) of youself, fooling your enemies. Each attack or spell targeting you has 50% to destroy an illusion instead of you."
 	],
 	STATUS_HOLY_BLADE: [
-		"Your weapon is imbued with sacred powers, it adds 1d4 radiant damages to your attacks.",
-		"Your weapon is imbued with sacred powers, it adds 1d6 radiant damages to your attacks.",
+		"Your weapon is imbued with sacred powers, it adds 1d4 radiant damage to your attacks.",
+		"Your weapon is imbued with sacred powers, it adds 1d6 radiant damage to your attacks.",
 	],
 	STATUS_FIRE_BLADE: [
-		"Your weapon is imbued with magic fire, it adds 1d4 fire damages to your attacks.",
-		"Your weapon is imbued with magic fire, it adds 1d6 fire damages to your attacks.",
+		"Your weapon is imbued with magic fire, it adds 1d4 fire damage to your attacks.",
+		"Your weapon is imbued with magic fire, it adds 1d6 fire damage to your attacks.",
 	],
 	STATUS_REVEAL_WEAKNESS: [
 		"You third eye is opened, allowing you to distinguish the true nature of enemies. You ignore their resistances."
@@ -1711,29 +1711,29 @@ const statusesDescriptions = {
 		"Your vision is enhanced, you have +1 to your hit rolls and you are immune to [BLIND]."
 	],
 	STATUS_FIRE_AURA: [
-		"You are surrounded by fire, creatures at range 1 suffers 1 fire damage per turn, attacker suffers 1d4 fire damages."
+		"You are surrounded by fire, creatures at range 1 suffers 1 fire damage per turn, attacker suffers 1d4 fire damage."
 	],
 	STATUS_FREED_MOVE: [
 		"You are magically protected against [SLOW], [IMMOBILIZED] and [PARALYZED].",
 		"You are magically protected against [SLOW], [IMMOBILIZED], [PARALYZED] and [TERROR].",
 	],
 	STATUS_SPIRIT_GUARD: [
-		"You are protected by the spirits fo your ancestors, creatures at range 1 suffers 1d4 radiant damages per turn. "
+		"You are protected by the spirits fo your ancestors, creatures at range 1 suffers 1d4 radiant damage per turn. "
 	],
 	STATUS_PROTECT_FIRE: [
-		"You are protected against fire damages, grants * in Fire resistance.",
-		"You are heavily protected against fire damages, grants ** in Fire resistance.",
+		"You are protected against fire damage, grants * in Fire resistance.",
+		"You are heavily protected against fire damage, grants ** in Fire resistance.",
 	],
 	STATUS_PROTECT_POISON: [
-		"You are protected against poison damages, grants * in Poison resistance.",
-		"You are immune to all poison damages.",
+		"You are protected against poison damage, grants * in Poison resistance.",
+		"You are immune to all poison damage.",
 	],
 	STATUS_REPEL_MISSILES: [
 		"You are protected against any normal projectiles.",
 		"You are protected against any normal or magical projectiles.",
 	],
 	STATUS_REGENERATE: [
-		"Healing energies flows through your body. You regain 1PV/rank each turn."
+		"Healing energies flows through your body. You regain 1HP/rank each turn."
 	],
 	
 	STATUS_PROTECTED: [
@@ -1856,10 +1856,10 @@ const featDescriptions = {
 	FEAT_THIEF: "Each skill point spent in Thievery or Perception awards 2 * instead of 1.",
 	FEAT_MAGE: "Choose a specialist school (and a forbidden one), choosen school have 30% more uses.",
 	FEAT_CLERIC: "Choose a sphere to increase your masteries and skills in magic shools.",
-	FEAT_PALADIN: "+1 to CA when wearing 2H wepon, +1 damage per dice rolled when wearing 1H weapon.",
+	FEAT_PALADIN: "+1 to AC when wearing 2H wepon, +1 damage per dice rolled when wearing 1H weapon.",
 	FEAT_BARD: "Scrolls have a 20% chance not to disaperear when readed.",
 	FEAT_DRUID: "+1 to all save rolls against spells.",
-	FEAT_RANGER: "You have no malus to rolls when under 100 fatigue.",
+	FEAT_RANGER: "You have no penalty to rolls when under 100 fatigue.",
 	
 	FEAT_ABJURER: 	"Grants:\n- Abjuration  *....\n- Divination  ...\n- Conjuration ...\n\nAbjuration spells have 30% more uses but Enchantment spells have 30% less.",
 	FEAT_ENCHANTER: "Grants:\n- Enchantment *....\n- Conjuration ...\n- Abjuration  ...\n\nEnchantment spells have 30% more uses but Divination spells have 30% less.",
@@ -1872,15 +1872,15 @@ const featDescriptions = {
 	
 	FEAT_ENDURANT: "Increases maximum fatigue by 250.",
 	FEAT_TRAP_SPECIALIST: "Grants:\n- +3 to search rolls to detect traps\n- +2 to saves for trap effects.",
-	FEAT_PYROMANCER: "You ignore fire resistance and fire immunity when dealing damages with spells.",
+	FEAT_PYROMANCER: "You ignore fire resistance and fire immunity when dealing damage with spells.",
 	FEAT_ARCANE_INITIATE: "You learn a single spell form the arcane spell list (restricted by school level).",
 	FEAT_DIVINE_SERVANT: "You learn a single spell form the divine spell list (restricted by school level).",
 	FEAT_GREAT_MEMORY: "All you spells have 20% more uses (rounded down).",
 	FEAT_INVOKER: "Conjured creatures attract much more enemies attention.",
 	FEAT_TOUGH: "Grants:\n- 2 HP per level (retroactive)\n- +3 for PHY save rolls against injuries",
-	FEAT_SHIELD_MASTER: "If you succeed a PHY save roll while using a shield you negate the effect instead of halving damages.",
+	FEAT_SHIELD_MASTER: "If you succeed a PHY save roll while using a shield you negate the effect instead of halving damage.",
 	FEAT_SAVAGE_ATTACKER: "You have -1 AC but add 1 dice to your weapon damage dices.",
-	FEAT_THROWER: "Throwing weapon always deal maximum damages.",
+	FEAT_THROWER: "Throwing weapon always deal maximum damage.",
 	FEAT_SCROLL_EXPERT: "Reading a scroll does not consume your turn anymore.",
 	FEAT_FIERCE: "Reroll 1s on weapon damage dices when attacking.",
 	FEAT_RIPOSTE: "When a melee attack miss by at least 3, make a free automatic attack with your weapon against the attacker.",
