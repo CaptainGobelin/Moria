@@ -1854,21 +1854,21 @@ const feats = {
 const featDescriptions = {
 	FEAT_FIGHTER: "Reduces combat fatigue cost from 5 per turn to 4. +2 to PHY saves against injuries.",
 	FEAT_THIEF: "Each skill point spent in Thievery or Perception awards 2 * instead of 1.",
-	FEAT_MAGE: "Choose a specialist school (and a forbidden one), choosen school have 20% more uses.",
+	FEAT_MAGE: "Choose a specialist school (and a forbidden one), choosen school have 30% more uses.",
 	FEAT_CLERIC: "Choose a sphere to increase your masteries and skills in magic shools.",
 	FEAT_PALADIN: "+1 to CA when wearing 2H wepon, +1 damage per dice rolled when wearing 1H weapon.",
 	FEAT_BARD: "Scrolls have a 20% chance not to disaperear when readed.",
 	FEAT_DRUID: "+1 to all save rolls against spells.",
 	FEAT_RANGER: "You have no malus to rolls when under 100 fatigue.",
 	
-	FEAT_ABJURER: 	"Grants:\n- Abjuration  *....\n- Divination  ...\n- Conjuration  ...\n\nAbjuration spells have 30% more uses but Enchantment spells have 30% less.",
+	FEAT_ABJURER: 	"Grants:\n- Abjuration  *....\n- Divination  ...\n- Conjuration ...\n\nAbjuration spells have 30% more uses but Enchantment spells have 30% less.",
 	FEAT_ENCHANTER: "Grants:\n- Enchantment *....\n- Conjuration ...\n- Abjuration  ...\n\nEnchantment spells have 30% more uses but Divination spells have 30% less.",
 	FEAT_CONJURER: 	"Grants:\n- Conjuration *....\n- Enchantment ...\n- Divination  ...\n\nConjuration spells have 30% more uses but Abjuration spells have 30% less.",
-	FEAT_DIVINER: 	"Grants:\n- Divination  *....\n- Abjuration  ...\n- Enchantment ...\n\nEnchantment spells have 30% more uses but Conjuration spells have 30% less.",
+	FEAT_DIVINER: 	"Grants:\n- Divination  *....\n- Abjuration  ...\n- Enchantment ...\n\nDivination spells have 30% more uses but Conjuration spells have 30% less.",
 	
-	FEAT_SPHERE_WAR: 	"Grants:\n- Abjuration   *....\n- Enchantment  ...",
-	FEAT_SPHERE_ASTRAL: 	"Grants:\n- Divination   *....\n- Conjuration  ...",
-	FEAT_SPHERE_LAW: 	"Grants:\n- Enchantment  *....\n- Divination   ...",
+	FEAT_SPHERE_WAR:     "Grants:\n- Abjuration  *....\n- Enchantment ...",
+	FEAT_SPHERE_ASTRAL:  "Grants:\n- Divination  *....\n- Conjuration ...",
+	FEAT_SPHERE_LAW:     "Grants:\n- Enchantment *....\n- Divination  ...",
 	
 	FEAT_ENDURANT: "Increases maximum fatigue by 250.",
 	FEAT_TRAP_SPECIALIST: "Grants:\n- +3 to search rolls to detect traps\n- +2 to saves for trap effects.",
