@@ -630,7 +630,7 @@ const weapons = {
 	W_HATCHET: 		["Hatchet",		null, Vector2(1,  6), "S", 1, false, 2,  2],
 	W_MACE: 		["Mace",		null, Vector2(1,  8), "B", 2, false, 2,  3],
 	W_SHORTSWORD: 	["Shortsword",	null, Vector2(2,  4), "S", 3, false, 2,  4],
-	W_AXE: 			["Hand axe",	null, Vector2(1, 10), "S", 4, false, 4,  5],
+	W_AXE: 			["Battle axe",	null, Vector2(1, 10), "S", 4, false, 4,  5],
 	W_LONGSWORD: 	["Longsword",	null, Vector2(2, 10), "S", 5, false, 4,  6],
 	W_MORNING: 		["Morning star",null, Vector2(3,  6), "P", 6, false, 4,  7],
 	
@@ -646,20 +646,20 @@ const weapons = {
 
 const weaponDescriptions = {
 	-1: "A rusty weapon.",
-	W_CLUB: "A stick made of wood with a large knob on the end.",
+	W_CLUB: "A wooden stick with a heavy knob at one end.",
 	W_DAGGER: "A short double-edged knife with a sharp point.",
-	W_HATCHET: "A small and light axe, it's a tool more than a weapon.",
+	W_HATCHET: "A small, light axe, more a tool than a weapon.",
 	W_MACE: "A metal club with a heavy head on the end.",
-	W_SHORTSWORD: "A slashing weapon with a short sharp blade.",
-	W_AXE: "A strong crescent-shaped battle axe.",
+	W_SHORTSWORD: "A slashing weapon with a short, sharp blade.",
+	W_AXE: "A one-handed axe with a crescent-shaped blade.",
 	W_LONGSWORD: "",
 	W_MORNING: "",
 	
 	W_STAFF: "A shaft made of hardwood, sometimes infused with magic.",
-	W_GREATCLUB: "A club but large enough to be used two-handed.",
+	W_GREATCLUB: "A club large enough to be wielded with both hands.",
 	W_FELLING_AXE: "An axe with a strong blade designed to chop wood.",
 	W_MAUL: "A long-handled hammer with a heavy head.",
-	W_BROADSWORD: "A heavy blade designed to be used two-handed.",
+	W_BROADSWORD: "A heavy blade designed to be wielded with both hands.",
 	W_HALBERD: "",
 	W_GREATAXE: "",
 	W_ZWEIHANDER: "",
@@ -693,8 +693,8 @@ const shields = {
 
 const shieldDescriptions = {
 	-1: "A rusty shield.",
-	SH_BUCKLER: "Small round shield made of wood and leather.",
-	SH_TARGE: "A round wooden shield covered by a thin layer of bronze.",
+	SH_BUCKLER: "A small round shield made of wood and leather.",
+	SH_TARGE: "A round wooden shield covered with a thin layer of bronze.",
 	SH_SHIELD: "",
 }
 
@@ -727,10 +727,10 @@ const A_HELMET = 11
 
 const armors = {
 	A_ROBE: 		["Robe",			2, 0, 0, 18, 0, false],
-	A_PADDED: 		["Padded armour",	3, 0, 0, 19, 1, false],
-	A_LEATHER: 		["Leather armour",	4, 1, 1, 20, 2, false],
+	A_PADDED: 		["Padded armor",	3, 0, 0, 19, 1, false],
+	A_LEATHER: 		["Leather armor",	4, 1, 1, 20, 2, false],
 	A_BRIGANDINE: 	["Brigandine",		4, 1, 3, 21, 3, false],
-	A_SCALEMAIL: 	["Scalemail",		5, 2, 4, 22, 4, false],
+	A_SCALEMAIL: 	["Scale mail",		5, 2, 4, 22, 4, false],
 	A_PLATE: 		["Full plate",		5, 3, 6, 23, 5, false],
 	
 	A_CAP: 			["Leather cap",		0, 1, 2, 16, 2, true],
@@ -738,11 +738,11 @@ const armors = {
 }
 
 const armorDescriptions = {
-	-1: "A rusty armor.",
-	A_ROBE: "A simple clothing made of fabric.",
-	A_PADDED: "A jacket made of whool, stuffed to offer minor protection.",
-	A_LEATHER: "A light armor covered with thin layers of animal hide.",
-	A_BRIGANDINE: "A sturdy armor made of cloth with riveted steel plates.",
+	-1: "A rusty suit of armor.",
+	A_ROBE: "Simple clothing made of fabric.",
+	A_PADDED: "A quilted wool jacket offering minor protection.",
+	A_LEATHER: "Light armor made of layers of hardened leather.",
+	A_BRIGANDINE: "Sturdy cloth armor lined with riveted steel plates.",
 	A_SCALEMAIL: "",
 	A_PLATE: "",
 	
@@ -782,17 +782,17 @@ const potions = {
 	PO_INVISIBILITY:["Potion of invisibility",	true, 1, 27, 25, 3],
 	PO_WOUNDS: 		["Potion of cure wounds", 	true, 2, 28, null, 4],
 	PO_MIGHT: 		["Potion of rage", 			true, 2, 29, 10, 5],
-	PO_BRILLANCE_1: ["Potion of brillance I", 	true, 2, 30, 3, 6],
+	PO_BRILLANCE_1: ["Potion of brilliance I", 	true, 2, 30, 3, 6],
 }
 
 const potionDescriptions = {
-	PO_HEALING: "Restores 50% of your total HP (rounds down).",
-	PO_ANTIDOTE : "Cures any [Poison] status and grants [Protect from poison] for 10 turns.",
-	PO_STONESKIN_1 : "Grants [Stoneskin III] (+3 to protection) for 15 turns.",
-	PO_INVISIBILITY : "Grants [Lesser invisible] for 25 turns or until you attack, throw or cast a spell.",
-	PO_WOUNDS : "Replenishes all you HP and cure a random injury.",
-	PO_MIGHT : "Grants [Enraged] (double weapon damage but cannot cast spells and -2 to WIL saves) for 10 turns.",
-	PO_BRILLANCE_1 : "Grants [Brillance I] (level 1 spells costs no uses) for 3 turns.",
+	PO_HEALING: "Restores 50% of your total HP (rounded down).",
+	PO_ANTIDOTE : "Cures [POISONED] and grants [PROTECTED FROM POISON] for 10 turns.",
+	PO_STONESKIN_1 : "Grants [PROTECTED III] (+3 to protection) for 15 turns.",
+	PO_INVISIBILITY : "Grants [INVISIBLE] for 25 turns or until you attack, throw or cast a spell.",
+	PO_WOUNDS : "Restores all your HP and cures a random injury.",
+	PO_MIGHT : "Grants [ENRAGED] (double weapon damage, but you cannot cast spells and have -2 to WIL saves) for 10 turns.",
+	PO_BRILLANCE_1 : "Grants [BRILLIANCE I] (level 1 spells cost no uses) for 3 turns.",
 }
  
 var potionsByRarity = {}
@@ -834,12 +834,12 @@ const scrolls = {
 }
 
 const scrollDescriptions = {
-	SC_MAGIC_MISSILE: "Fires 3 arcane projectiles to random targets, each dealing %%DMG_1.",
-	SC_BLINK: "Teleports yourself to a near random place.",
+	SC_MAGIC_MISSILE: "Fires 3 arcane projectiles at random targets, each dealing %%DMG_1.",
+	SC_BLINK: "Teleports you to a random nearby spot.",
 	SC_REPEL_EVIL: "Deals %%DMG_2 to all evil creatures (%%EVIL_TIP) at range 3.",
-	SC_REVEAL: "All hidden doors appears on your map. Lasts %%TURNS_2.",
+	SC_REVEAL: "Reveals all secret doors on your map. Lasts %%TURNS_2.",
 	SC_ANIMALS: "Conjures 1d2+1 wolves to fight by your side. Lasts until rest.",
-	SC_LESSER_ACQ: "Creates a weapon, an armor, a scroll, a potion or golds from nothing.",
+	SC_LESSER_ACQ: "Creates a weapon, a piece of armor, a scroll, a potion or gold from nothing.",
 	SC_MIRROR_IMAGE: "Creates 3 illusions of yourself around you to fool your enemies. Every attack or spell has 50% chance to hit an illusion instead of you. Lasts until rest."
 }
  
@@ -894,15 +894,15 @@ const throwings = {
 
 const throwingDescriptions = {
 	-1: "",
-	TH_KNIFE: "A light knife, designed to be thrown effectively.",
-	TH_AXE: "A light axe, designed to be thrown effectively.",
-	TH_FIRE: "A flask of explosive substance attached to a rope.",
-	TH_HOLY: "A vial of water, blessed by a powerful divinity.",
+	TH_KNIFE: "A light knife, balanced for throwing.",
+	TH_AXE: "A light axe, balanced for throwing.",
+	TH_FIRE: "A flask of explosive liquid tied to a rope.",
+	TH_HOLY: "A vial of water, blessed by a powerful deity.",
 }
 
 const throwingEffects = {
 	TH_FIRE: "Deals %%DMG_1 %%TH_TARGET_AREA.",
-	TH_HOLY: "Deals %%DMG_1 %%TH_TARGET_AREA. Target only evil creatures (%%_EVIL_TIP).",
+	TH_HOLY: "Deals %%DMG_1 %%TH_TARGET_AREA. Only affects evil creatures (%%EVIL_TIP).",
 }
  
 var throwingsByRarity = {}
@@ -1002,46 +1002,46 @@ const enchants = {
 	ENCH_RESISTANCE: 	["Resistance", 			null, 			"of resistance", 		true,  3, true, false, [EN_SLOT_AR]],
 	ENCH_REJUVENATION: 	["Rejuvenation", 		null, 			"of rejuvenation", 		true,  3, true, false, [EN_SLOT_TA, EN_SLOT_ST]],
 	ENCH_VISION: 		["Improved vision", 	null, 			"of improved vision", 	false, 2, true, false, [EN_SLOT_AR]],
-	ENCH_BLESSED: 		["Protect from Evil",	"Blessed", 		null, 					true,  2, true, false, [EN_SLOT_AR]],
+	ENCH_BLESSED: 		["Protection from evil","Blessed", 		null, 					true,  2, true, false, [EN_SLOT_AR]],
 	ENCH_LIFE_DRAIN: 	["Life drain", 			null, 			"of draining", 			false, 3, true, false, [EN_SLOT_TA]],
 	ENCH_IMP_MAGIC_MIS:	["Improved magic missiles", null, 		"of the arcanist", 		false, 1, true, false, [EN_SLOT_TA, EN_SLOT_ST]],
 	ENCH_EMP_ENCH: 		["Empowered enchantments",null, 		"of enchantment", 		false, 2, true, false, [EN_SLOT_TA, EN_SLOT_ST]],
 #	ENCH_DESTRUCTION: 	["Destruction",			null, 			"of destruction", 		false, 3, true, false, [EN_SLOT_TA, EN_SLOT_ST]],
 #	ENCH_PROTECTION: 	["Protection", 			null, 			"of protection", 		false, 3, true, false, [EN_SLOT_TA]],
-	ENCH_ESCAPE: 		["Emergency escape",	null, 			"of escapism", 			false, 2, true, false, [EN_SLOT_TA]],
+	ENCH_ESCAPE: 		["Emergency escape",	null, 			"of escape", 			false, 2, true, false, [EN_SLOT_TA]],
 #	ENCH_PARALYZE: 		["Paralysis",			null, 			"of paralysis", 		false, 4, true, false, [EN_SLOT_TH]],
 	ENCH_FLAMING_1: 	["Flaming I",			"Flaming",		"of fire", 				false, 1, true, false, [EN_SLOT_WP, EN_SLOT_TH]],
 	ENCH_VENOM_1: 		["Venomous I",			"Venomous",		"of poison", 			false, 1, true, false, [EN_SLOT_WP, EN_SLOT_TH]],
 	ENCH_PIERCING: 		["Piercing",			"Piercing",		"of piercing", 			false, 1, true, false, [EN_SLOT_WP]],
 	ENCH_SHOCK_1: 		["Shocking I",			"Shocking",		"of shock", 			false, 2, true, false, [EN_SLOT_WP]],
-	ENCH_GOBLIN: 		["Goblin slayer",		"Goblinslayer",	"of goblin slaying", 	false, 2, true, false, [EN_SLOT_WP]],
-	ENCH_HOLY_1: 		["Holy wrath I",		"Blessed",		"of holy wrath", 		false, 3, true, false, [EN_SLOT_WP]],
+	ENCH_GOBLIN: 		["Goblin slayer",		"Goblin-slaying","of goblin slaying", 	false, 2, true, false, [EN_SLOT_WP]],
+	ENCH_HOLY_1: 		["Holy wrath I",		"Holy",			"of holy wrath", 		false, 3, true, false, [EN_SLOT_WP]],
 #	ENCH_PRECISION: 	["Precision",			"Precise",		"of accuracy", 			false, 3, true, false, [EN_SLOT_WP]],
 }
 
 const enchantDescriptions = {
-	ENCH_FIRE_RESIST_1: "* Fire resistance (%%_RESIST_TIP).",
-	ENCH_POIS_RESIST_1: "* Poison resistance (%%_RESIST_TIP).",
+	ENCH_FIRE_RESIST_1: "* Fire resistance (%%RESIST_TIP).",
+	ENCH_POIS_RESIST_1: "* Poison resistance (%%RESIST_TIP).",
 #	ENCH_ARCANE_SHIELD: "Immunity to magic missile.",
 	ENCH_MIND: "+1 to WIL save rolls.",
 	ENCH_RESISTANCE: "+1 to PHY save rolls.",
 	ENCH_REJUVENATION: "+3 HP when you cast an abjuration spell on yourself.",
 	ENCH_VISION: "+1 to perception rolls.",
-	ENCH_BLESSED: "+1 AC +1 to PHY save rolls against evil creatures (%%_EVIL_TIP) attacks and spells.",
+	ENCH_BLESSED: "+1 AC +1 to PHY save rolls against attacks and spells from evil creatures (%%EVIL_TIP).",
 	ENCH_LIFE_DRAIN: "Each kill grants you 1 HP.",
-	ENCH_IMP_MAGIC_MIS: "Each projectile of magic missile deals 1 more damage.",
-	ENCH_EMP_ENCH: "+1 to your enchantment spells DC.",
-	ENCH_DESTRUCTION: "+1 damage dice to evocation spells but they cost 2 uses per cast.",
+	ENCH_IMP_MAGIC_MIS: "Each projectile of Magic missile deals +1 damage.",
+	ENCH_EMP_ENCH: "+1 to your enchantment spell DC.",
+	ENCH_DESTRUCTION: "+1 damage dice to evocation spells, but they cost 2 uses per cast.",
 #	ENCH_PROTECTION: "+1 AC.",
-	ENCH_ESCAPE: "Grants [Invisible] for 5 turns when droping low life.",
-#	ENCH_PARALYZE: "Inflicts [Paralyzed] for 3 turns on a failed PHY saving throw DC 3.",
-	ENCH_FLAMING_1: "Deals 1d4 fire damage.",
-	ENCH_VENOM_1: "Apply [Poison II] on hit for 10 turns, no saving throw (%%_POISON_TIP).",
-	ENCH_PIERCING: "Ignore 2 protection.",
-	ENCH_SHOCK_1: "Deals 1d4 lightning damage.",
+	ENCH_ESCAPE: "Grants [INVISIBLE] for 5 turns when your HP drops below 25%.",
+#	ENCH_PARALYZE: "Inflicts [PARALYZED] for 3 turns on a failed PHY saving throw DC 3.",
+	ENCH_FLAMING_1: "+1d4 fire damage on hit.",
+	ENCH_VENOM_1: "Apply [POISONED II] on hit for 10 turns, no saving throw (%%POISON_TIP).",
+	ENCH_PIERCING: "Ignore 2 Prot.",
+	ENCH_SHOCK_1: "Deals 1d4 shock damage.",
 	ENCH_GOBLIN: "+1 to hit and +1 damage against goblins and hobgoblins.",
-	ENCH_HOLY_1: "1d4 radiant damage against evil creatures (%%_EVIL_TIP).",
-#	ENCH_PRECISION: "+1 to Hit rolls.",
+	ENCH_HOLY_1: "1d4 radiant damage on hit against evil creatures (%%EVIL_TIP).",
+#	ENCH_PRECISION: "+1 to hit rolls.",
 }
 
 # Type -> Slot -> Rarity
