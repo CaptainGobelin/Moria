@@ -170,7 +170,7 @@ const SK_THI = 10
 
 const skillDescriptions = {
 	SK_COMBAT: [
-		"Combat skill improve your accuracy when fighting and allow you to wield more powerful weapons.",
+		"Combat skill improve your accuracy when fighting and allow you to wield more powerful weapons and shields.",
 		"+1 to hit",
 		"Unlock simple weapons",
 		"+1 to hit",
@@ -178,12 +178,12 @@ const skillDescriptions = {
 		"+1 to hit"
 	],
 	SK_ARMOR: [
-		"Armor skill allows you to wear more protective amors, helms and shields.",
-		"Unlock padded armors.",
-		"Unlock leather armors.",
-		"Unlock scale armors.",
-		"Unlock plate armors.",
-		"Unlock full plate armors."
+		"Armor skill allows you to wear more protective amors and helms.",
+		"Unlock padded armors",
+		"Unlock leather armors",
+		"Unlock scale armors",
+		"Unlock plate armors",
+		"Unlock full plate armors"
 	],
 	SK_EVOC: [
 		"Evocation spells are offensive or healing spells.",
