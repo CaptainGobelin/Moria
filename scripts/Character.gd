@@ -218,10 +218,13 @@ func pickItem(items: Array, price: int = 0):
 			GLOBAL.TH_TYPE:
 				inventory.throwings.append(idx)
 				shortcuts.refreshShortcuts(item[GLOBAL.IT_STACK])
-				
 			GLOBAL.TA_TYPE: inventory.talismans.append(idx)
-			GLOBAL.LO_TYPE: inventory.lockpicks += item[GLOBAL.IT_SPEC]
-			GLOBAL.GO_TYPE: inventory.golds += item[GLOBAL.IT_SPEC]
+			GLOBAL.LO_TYPE:
+				inventory.lockpicks += item[GLOBAL.IT_SPEC]
+				GLOBAL.items.erase(idx)
+			GLOBAL.GO_TYPE:
+				inventory.golds += item[GLOBAL.IT_SPEC]
+				GLOBAL.items.erase(idx)
 	if price > 0:
 		inventory.pay(price)
 		if item[GLOBAL.IT_TYPE] == GLOBAL.LO_TYPE or item[GLOBAL.IT_TYPE] == GLOBAL.GO_TYPE:
