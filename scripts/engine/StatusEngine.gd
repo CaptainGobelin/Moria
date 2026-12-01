@@ -92,8 +92,6 @@ func removeRandomBuff(entity) -> bool:
 			continue
 		removeStatusType(entity, type)
 		entity.stats.computeStats()
-		if entity is Character:
-			Ref.ui.statusBar.refreshStatuses(entity)
 		return true
 	return false
 
@@ -231,8 +229,6 @@ func decreaseStatusRanks(entity, amount: int, type: int) -> int:
 	var result = max(0, amount - (highestShield[GLOBAL.ST_RANK] + 1))
 	if result > 0:
 		removeStatusType(entity, type)
-		if entity is Character:
-			Ref.ui.statusBar.refreshStatuses(Ref.character)
 		return result
 	for idx in entity.statuses[type]:
 		var status = GLOBAL.statuses[idx]
