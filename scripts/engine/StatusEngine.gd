@@ -62,51 +62,12 @@ func removeStatus(entity, statusId: int) -> bool:
 				entity.statuses.erase(type)
 			return true
 
-func removeRestStatuses(entity):
-	var statusToRemove = []
-	for type in entity.statuses:
-		for s in entity.statuses[type]:
-			var status = GLOBAL.statuses[s]
-			if status[GLOBAL.ST_TIMING] == GLOBAL.TIMING_REST:
-				statusToRemove.append(s)
-	for s in statusToRemove:
-		StatusEngine.removeStatus(entity, s)
-	entity.stats.computeStats()
-	if entity is Character:
-		Ref.ui.statusBar.refreshStatuses(entity)
-
 func removeTimedStatuses(entity, timing: int):
 	var statusToRemove = []
 	for type in entity.statuses:
 		for s in entity.statuses[type]:
 			var status = GLOBAL.statuses[s]
 			if status[GLOBAL.ST_TIMING] <= timing:
-				statusToRemove.append(s)
-	for s in statusToRemove:
-		StatusEngine.removeStatus(entity, s)
-	entity.stats.computeStats()
-	if entity is Character:
-		Ref.ui.statusBar.refreshStatuses(entity)
-
-func removeFloorStatuses(entity):
-	var statusToRemove = []
-	for type in entity.statuses:
-		for s in entity.statuses[type]:
-			var status = GLOBAL.statuses[s]
-			if status[GLOBAL.ST_TIMING] == GLOBAL.TIMING_FLOOR:
-				statusToRemove.append(s)
-	for s in statusToRemove:
-		StatusEngine.removeStatus(entity, s)
-	entity.stats.computeStats()
-	if entity is Character:
-		Ref.ui.statusBar.refreshStatuses(entity)
-
-func clearStatuses(entity):
-	var statusToRemove = []
-	for type in entity.statuses:
-		for s in entity.statuses[type]:
-			var status = GLOBAL.statuses[s]
-			if status[GLOBAL.ST_TIMING] != GLOBAL.TIMING_UNDEF and entity is Character:
 				statusToRemove.append(s)
 	for s in statusToRemove:
 		StatusEngine.removeStatus(entity, s)
@@ -160,19 +121,6 @@ func decreaseStatusesTime(entity):
 		Ref.ui.statusBar.refreshStatuses(Ref.character)
 	if toRefresh:
 		entity.stats.computeStats()
-
-func decreaseStatusRank(entity, type: int, ranks: int) -> int:
-	while ranks > 0:
-		if not entity.statuses.has(type):
-			return ranks
-		var currentRank = getStatusRank(entity, type)
-		if ranks > currentRank:
-			ranks -= (currentRank + 1)
-			removeStatus(entity, GLOBAL.statuses[entity.statuses[type][0]][GLOBAL.ST_ID])
-		else:
-			GLOBAL.statuses[entity.statuses[type][0]][GLOBAL.ST_RANK] -= ranks
-			return 0
-	return 0
 
 func applyEffect(entity):
 	for type in entity.statuses.values():
@@ -298,12 +246,3 @@ func decreaseStatusRanks(entity, amount: int, type: int) -> int:
 	if entity.statuses[type].empty():
 		entity.statuses.erase(type)
 	return result
-
-func createSimpleStatus(type: int, rank: int, turns: int = -1):
-	var status = Data.statusPrefabs[type].duplicate(true)
-	if rank > 0:
-		status[GLOBAL.ST_NAME] += " " + Utils.toRoman(rank + 1)
-	if turns > 0:
-		status[GLOBAL.ST_TIMING] = GLOBAL.TIMING_TIMER
-		status[GLOBAL.ST_TURNS] = turns
-	return status
