@@ -19,7 +19,6 @@ class StatusSorter:
 func addStatus(entity, status: Array):
 	id += 1
 	status[GLOBAL.ST_ID] = id
-	GLOBAL.statuses[id] = status
 	var idx = status[GLOBAL.ST_TYPE]
 	match idx:
 		Data.STATUS_IMMOBILE:
@@ -31,6 +30,7 @@ func addStatus(entity, status: Array):
 		Data.STATUS_TERROR:
 			if getStatusRank(entity, Data.STATUS_FREED_MOVE) >= 1:
 				return
+	GLOBAL.statuses[id] = status
 	if entity.statuses.has(idx):
 		entity.statuses[idx].append(id)
 		entity.statuses[idx].sort_custom(StatusSorter, "sort_by_rank")
