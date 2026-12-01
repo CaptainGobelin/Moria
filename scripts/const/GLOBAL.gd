@@ -1,6 +1,6 @@
 extends Node
 
-onready var lootScene = preload("res://scenes/Loot.tscn")
+const lootScene = preload("res://scenes/Loot.tscn")
 
 var startingMode = null
 
@@ -56,7 +56,7 @@ const INV_ARMORS = 1
 const INV_SCROLLS = 2
 const INV_POTIONS = 3
 const INV_THROWINGS = 4
-const INV_TALSMANS = 5
+const INV_TALISMANS = 5
 
 # Items
 const WP_TYPE = 0
@@ -125,7 +125,7 @@ func isForSell(cell: Vector2) -> bool:
 func dropItemOnFloor(idx: int, cell: Vector2, toSell: bool = false, price: int = 1, renewable: bool = false):
 	if itemsOnFloor.has(cell):
 		if items[idx][IT_TYPE] == LO_TYPE or items[idx][IT_TYPE] == GO_TYPE:
-			for i in itemsOnFloor[cell][0]:
+			for i in itemsOnFloor[cell][FLOOR_IDS]:
 				if items[i][IT_TYPE] == items[idx][IT_TYPE]:
 					items[i][IT_SPEC] += items[idx][IT_SPEC]
 					return
@@ -207,13 +207,13 @@ var targets: Dictionary = {}
 var monstersByPosition: Dictionary = {}
 
 func getMonsterByPos(cell: Vector2) -> Monster:
-	return instance_from_id(GLOBAL.monstersByPosition[cell]) as Monster
+	return instance_from_id(monstersByPosition[cell]) as Monster
 
 func getAllTargets(origin: Vector2, cells: Array) -> Array:
 	var result: Array = []
 	for m in Ref.currentLevel.monsters.get_children():
 		if m.isBoss:
-			for vd in [Vector2(1, 0), Vector2(0, 1), Vector2(1, 1), Vector2(0, 0)]:
+			for vd in bossCells:
 				if not result.has(m) and cells.has(m.pos + vd - origin):
 					result.append(m)
 		elif cells.has(m.pos - origin):
