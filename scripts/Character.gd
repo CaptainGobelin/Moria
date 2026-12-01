@@ -343,7 +343,7 @@ func rest():
 	inventory.rests -= 1
 	for a in Ref.currentLevel.allies.get_children():
 		a.die()
-	StatusEngine.clearStatuses(self)
+	StatusEngine.removeTimedStatuses(self, GLOBAL.TIMING_REST)
 	stats.updateHp(stats.hpMax)
 	fatigue.refresh()
 	for s in spells.spellsUses.keys():
