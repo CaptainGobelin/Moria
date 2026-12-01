@@ -255,7 +255,7 @@ func heal(amount: int):
 func die():
 	status = "dead"
 	Ref.ui.writeMonsterDie(stats.entityName)
-	StatusEngine.clearStatuses(self)
+	StatusEngine.removeTimedStatuses(self, GLOBAL.TIMING_UNDEF)
 	if Ref.character.statuses.has(Data.STATUS_ENCHANT + Data.ENCH_LIFE_DRAIN):
 		Ref.character.heal(1)
 	if not Data.hasTag(self, Data.TAG_SUMMONED):
