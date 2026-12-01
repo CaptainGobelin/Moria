@@ -185,6 +185,8 @@ var statuses: Dictionary = {}
 var trapsByPos: Dictionary = {}
 
 func getTrapByPos(cell: Vector2) -> Trap:
+	if !trapsByPos.has(cell):
+		return null
 	return instance_from_id(trapsByPos[cell]) as Trap
 
 # Doors
@@ -206,6 +208,8 @@ var targets: Dictionary = {}
 var monstersByPosition: Dictionary = {}
 
 func getMonsterByPos(cell: Vector2) -> Monster:
+	if !monstersByPosition.has(cell):
+		return null
 	return instance_from_id(monstersByPosition[cell]) as Monster
 
 func getAllTargets(origin: Vector2, cells: Array) -> Array:
