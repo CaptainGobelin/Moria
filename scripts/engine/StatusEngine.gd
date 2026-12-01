@@ -40,26 +40,27 @@ func addStatus(entity, status: Array):
 		Ref.ui.statusBar.refreshStatuses(Ref.character)
 	return id
 
-func removeStatusType(entity, type: int):
+func removeStatusType(entity, type: int) -> bool:
 	if not entity.statuses.has(type):
-		return
+		return false
 	for s in entity.statuses[type]:
 		GLOBAL.statuses.erase(s)
 	entity.statuses.erase(type)
 	if entity is Character:
 		Ref.ui.statusBar.refreshStatuses(Ref.character)
+	return true
 
-func removeStatus(entity, statusId: int):
+func removeStatus(entity, statusId: int) -> bool:
 	var type = GLOBAL.statuses[statusId][GLOBAL.ST_TYPE]
 	if not entity.statuses.has(type):
-		return
+		return false
 	for st in entity.statuses[type]:
 		if st == statusId:
 			GLOBAL.statuses.erase(statusId)
 			entity.statuses[type].erase(statusId)
 			if entity.statuses[type].empty():
 				entity.statuses.erase(type)
-			return
+			return true
 
 func removeRestStatuses(entity):
 	var statusToRemove = []
