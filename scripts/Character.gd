@@ -98,7 +98,7 @@ func moveAsync(movement):
 			Ref.ui.askForYesNo(Ref.game)
 			var coroutineReturn = yield(Ref.ui, "coroutine_signal")
 			if (coroutineReturn):
-				StatusEngine.removeFloorStatuses(self)
+				StatusEngine.removeTimedStatuses(self, GLOBAL.TIMING_FLOOR)
 				Ref.game.nextFloor()
 		"chest": 
 			var lock = GLOBAL.chests[cellState[2]][GLOBAL.CH_LOCKED]
