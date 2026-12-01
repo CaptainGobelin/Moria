@@ -14,7 +14,7 @@ class StatusSorter:
 			return false
 		if GLOBAL.statuses[a][GLOBAL.ST_RANK] > GLOBAL.statuses[b][GLOBAL.ST_RANK]:
 			return true
-		return false
+		return a > b
 
 func addStatus(entity, status: Array):
 	id += 1
