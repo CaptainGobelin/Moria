@@ -92,7 +92,7 @@ func clearStatuses(entity):
 	for type in entity.statuses:
 		for s in entity.statuses[type]:
 			var status = GLOBAL.statuses[s]
-			if status[GLOBAL.ST_TIMING] != GLOBAL.TIMING_UNDEF:
+			if status[GLOBAL.ST_TIMING] != GLOBAL.TIMING_UNDEF and entity is Character:
 				statusToRemove.append(s)
 	for s in statusToRemove:
 		StatusEngine.removeStatus(entity, s)
