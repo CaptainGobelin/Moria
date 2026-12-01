@@ -75,6 +75,19 @@ func removeRestStatuses(entity):
 	if entity is Character:
 		Ref.ui.statusBar.refreshStatuses(entity)
 
+func removeTimedStatuses(entity, timing: int):
+	var statusToRemove = []
+	for type in entity.statuses:
+		for s in entity.statuses[type]:
+			var status = GLOBAL.statuses[s]
+			if status[GLOBAL.ST_TIMING] <= timing:
+				statusToRemove.append(s)
+	for s in statusToRemove:
+		StatusEngine.removeStatus(entity, s)
+	entity.stats.computeStats()
+	if entity is Character:
+		Ref.ui.statusBar.refreshStatuses(entity)
+
 func removeFloorStatuses(entity):
 	var statusToRemove = []
 	for type in entity.statuses:
