@@ -58,4 +58,7 @@ func applyEffect(entity, enchant: int, item: int):
 
 func createStatus(entity, type: int, rank: int):
 	var status = createItemEnchant(type, rank)
-	return [StatusEngine.addStatus(entity, status)]
+	var statutsId = StatusEngine.addStatus(entity, status)
+	if statusId == null:
+		return []
+	return [statusId]
