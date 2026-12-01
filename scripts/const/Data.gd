@@ -594,6 +594,8 @@ const CHAR_R_LIGHTNING = 18
 const CHAR_FATIGUE = 19
 const CHAR_FATIGUEMAX = 20
 
+const STARTING_RESTS = 2
+
 # Items general
 var itemByStack = {}
 
