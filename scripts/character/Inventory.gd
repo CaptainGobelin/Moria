@@ -1,6 +1,6 @@
 extends Node
 
-var rests: int = GLOBAL.CHAR_RESTS
+var rests: int = Data.STARTING_RESTS
 
 # X is Weapon Y is Shield
 var currentWeapon = Vector2(-1, -1)
