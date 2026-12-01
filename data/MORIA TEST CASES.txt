@@ -1,0 +1,657 @@
+MORIA TEST CASES
+
+================= MOVE & SEARCH ==================
+==================================================
+Move
+  Condition: None
+  Steps:
+    - Move right/left/up/down
+    - Assert new position == start position
+==================================================
+Move aginst a wall
+  Condition:
+    - Starts surrounded by walls
+  Steps:
+    - Move right
+    - Assert new position == start position
+==================================================
+Open a door
+  Condition: 
+    - Spawn a door next to the player
+  Steps:
+    - Move against door
+    - Assert new position == start position
+    - Assert door is now open
+    - Move against door
+    - Assert you moved
+==================================================
+Move against a locked door
+  Condition:
+    - Spawn a locked door next to the player
+  Steps:
+    - Move against door
+    - Assert door is locked
+    - Assert new position == start position
+    - Assert we printed door closed
+    - Assert we are in normal mode
+==================================================
+Unlock locked door
+  Condition:
+    - Spawn a locked door next to the player
+    - Give one lockpick to the player
+    - Set dice to 6
+  Steps:
+    - Move against door
+    - Assert you are in choice mode
+    - Press YES
+    - Assert door is unlocked
+    - Assert we printed success message
+    - Assert you are in normal mode
+    - Assert player have 1 lockpick
+    - Assert new position == start position
+    - Move against door
+    - Assert you moved
+==================================================
+Fail unlocking door
+  Condition:
+    - Spawn a locked door next to the player
+    - Give one lockpick to the player
+    - Set dice to 1
+  Steps:
+    - Move against door
+    - Assert you are in choice mode
+    - Press YES
+    - Assert door is locked
+    - Assert we printed failure message
+    - Assert you are in normal mode
+    - Assert player have 0 lockpick
+    - Assert new position == start position
+    - Move against door
+    - Assert new position == start position
+==================================================
+Move against a hidden door
+  Condition:
+    - Spawn a hidden door out of side of the player
+    - Set dice to 1
+  Steps:
+    - Move next to the door
+    - Assert door is hidden
+    - Move against door
+    - Assert door is hidden
+==================================================
+Move against a hidden locked door
+  Condition:
+    - Spawn a hidden locked door out of side of the player
+    - Give one lockpick to the player
+    - Set dice to 1
+  Steps:
+    - Move next to the door
+    - Assert door is hidden
+    - Move against door
+    - Assert door is locked
+    - Assert player have 1 lockpick
+    - Assert door is hidden
+==================================================
+Automatically discover hidden door
+  Condition:
+    - Spawn a hidden door out of side of the player
+    - Set dice to 6
+  Steps:
+    - Move next to the door
+    - Assert we printed door discovered message
+    - Assert door is not hidden
+    - Move against door
+    - Assert door is open
+==================================================
+Manually discover hidden door
+  Condition:
+    - Spawn a hidden door out of side of the player
+    - Set dice to 1
+  Steps:
+    - Move next to the door
+    - Assert door is hidden
+    - Press search
+    - Assert we printed search message
+    - Assert door is hidden
+    - Set dice to 6
+    - Press search
+    - Assert we printed door discovered message
+    - Assert door is not hidden
+    - Move against door
+    - Assert door is open
+==================================================
+Automatically discover trap
+  Condition:
+    - Spawn a hidden trap out of side of the player
+    - Set dice to 6
+  Steps:
+    - Move next to the trap
+    - Assert we printed trap discovered message
+    - Assert trap is not hidden
+    - Set last printed to null
+    - Move against trap
+    - Assert nothing last printed is null
+    - Assert trap engine last is null
+==================================================
+Manually discover trap
+  Condition:
+    - Spawn a trap out of side of the player
+    - Set dice to 1
+  Steps:
+    - Move next to the trap
+    - Assert trap is hidden
+    - Press search
+    - Assert we printed search message
+    - Assert trap is hidden
+    - Set dice to 6
+    - Press search
+    - Assert we printed trap discovered message
+    - Assert trap is not hidden
+    - Set last printed to null
+    - Move against trap
+    - Assert nothing last printed is null
+    - Assert trap engine last is null
+==================================================
+Trigger trap
+ Condition:
+    - Spawn a trap out of side of the player
+    - Set dice to 1
+  Steps:
+    - Move next to the trap
+    - Assert trap is hidden
+    - Move against trap
+    - Assert last printed is trap triggered
+    - Assert trap is disabled
+==================================================
+Attack contact creature
+  Condition:
+    - Spawn dummy target near the player
+    - Set dice to 6
+  Steps:
+    - Move next to the target
+    - Assert you was attacked is printed
+    - Set last printed to null
+    - Press wait
+    - Assert you was attacked is printed
+    - Move against the target
+    - Assert there is no more creature
+==================================================
+Awake creature
+  Condition:
+    - Spawn dummy target out of side of the player
+  Steps:
+    - Move at range of the target
+    - Assert target status is now awake
+==================================================
+
+=================== INVENTORY ====================
+==================================================
+Pick up single item
+  Condition:
+    - Spawn a sword on floor
+  Steps:
+    - Move right
+    - Press pickup
+    - Check we printed pick up message
+    - Check sword is no longer on floor
+    - Check inventory contains sword
+==================================================
+Pick up pile of single item
+  Condition:
+    - Spawn a helmet and a chest armor on floor  
+  Steps: 
+    - Move right
+    - Press pickup
+    - Check you are in choice mode
+    - Press 0
+    - Check you are in choice mode
+    - Press 3
+    - Check you are in choice mode
+    - Press escape
+    - Check helmet and armor are still on floor
+    - Check inventory only contains sword
+    - Check you are in normal mode
+    - Press pickup
+    - Press 2
+    - Check armor is no longer on floor
+    - Check inventory contains armor
+    - Check you are in normal mode
+    - Press pickup
+    - Check we printed pick up message
+    - Check helmet is no longer on floor
+    - Check inventory contains helmet
+    - Check you are in normal mode
+==================================================
+Pick up stack of items
+  Condition:
+    - Spawn 5 health potions next to the player
+  Steps:
+    - Move right
+    - Press pickup
+    - Check you are in number mode
+    - Press 0
+    - Press enter
+    - Check 5 potions still on floor
+    - Check you are in normal mode
+    - Press pickup
+    - Press 2
+    - Press enter
+    - Check you are in normal mode
+    - CHeck there is two potion in inventory
+    - Check there is 3 potions of floor
+    - Press pickup
+    - Press 9
+    - Press enter
+    - Check you have 5 potions
+    - Check there is nothing on floor
+==================================================
+Items categories
+  Condition:
+    - Spawn a sword on floor
+    - Spawn a shield on floor
+    - Spawn a chest armor on floor
+    - Spawn a helmet on floor
+    - Spawn a health potion on floor
+    - Spawn a magic missile scroll on floor
+    - Spawn a roped firebomb on floor
+    - Spawn a ring of protection on floor
+  Steps:
+    - Move right
+    - Press pick up
+    - Repeat 8 times in total
+    - Press inventory
+    - Check you are in inventory mode
+    - Check you are in weapon tab
+    - Check item list contains sword and shield
+    - Press right
+    - Check you are in armor tab
+    - Check item list contains chest armor and helmet
+    - Press right
+    - Check you are in potion tab
+    - Check item list contains health potion
+    - Press right
+    - Check you are in scroll tab
+    - Check item list contains magic missile scroll
+    - Press right
+    - Check you are in throwable tab
+    - Check item list contains roped firebomb
+    - Press right
+    - Check you are in talisman tab
+    - Check item list contains ring of protection
+    - Press inventory
+    - Check you are in normal mode
+==================================================
+Inventory scrolling
+  Condition:
+    - Add 7 swords to inventory
+  Steps:
+    - Press inventory
+    - Check item list size is 7
+    - Check you are on item 1
+    - Press up
+    - Check you are on item 7
+    - Press down
+    - Check you are on item 1
+    - Press down
+    - Check you are on item 2
+==================================================
+Pick up lockpicks
+  Condition:
+    - Spawn 2 lockpicks
+    - Spawn 3 lockpicks in the same place
+  Steps:
+    - Move right
+    - Press pickup
+    - Assert lockpicks count is 5
+    - Assert lockpicks are now longer on floor
+==================================================
+Pick up gold
+  Condition:
+    - Spawn 2 gold
+    - Spawn 3 gold in the same place
+  Steps:
+    - Move right
+    - Press pickup
+    - Assert gold count is 5
+    - Assert gold are now longer on floor
+==================================================
+Drop single item
+  Condition:
+    - Spawn 2 swords in inventory
+  Steps:
+    - Press inventory
+    - Press drop
+    - Assert we printed drop message
+    - Assert sword is on floor
+    - Assert sword is no longer in inventory
+    - Assert you are in inventory mode
+    - Set last print to null
+    - Press drop
+    - Assert we printed drop message
+    - Assert sword is on floor
+    - Assert sword is no longer in inventory
+==================================================
+Drop stackable item
+  Condition:
+    - Spawn 5 potions in inventory
+  Steps:
+    - Press inventory
+    - Press right
+    - Press right
+    - Press right
+    - Press drop
+    - Assert you are in number mode
+    - Press 2
+    - Press enter
+    - Assert you have 3 potions
+    - Assert there is 5 potions on floor
+    - Assert you are in normal mode
+    - Press drop
+    - Press 5
+    - Press enter
+    - Assert you have no potion
+    - Assert there is 5 potions on floor
+==================================================
+Wear weapon
+  Condition:
+    - Put 1 sword in inventory
+    - Put 1 shield in inventory
+    - Put 1 dagger in inventory
+    - Put 1 2H axe in inventory
+  Steps:
+    - Press inventory
+    - Press enter to equip sword
+    - Assert sword is equiped
+    - Assert stats are updated
+    - Press down
+    - Press enter to equip shield
+    - Assert shield is equiped
+    - Assert sword is still equiped
+    - Assert stats are updated
+    - Press down
+    - Press enter to equip dagger
+    - Assert dagger is equiped
+    - Assert shield is still equiped
+    - Assert stats are updated
+    - Press drop to drop equiped dagger
+    - Assert stats are updated
+    - Assert dagger is no longer in inventory
+    - Assert dagger is on floor
+    - Press enter to equip 2H axe
+    - Assert 2H axe is equiped
+    - Assert shield is equiped
+    - Assert shield stats are removed
+    - Assert axe stats are added
+    - Press enter to remove 2H axe
+    - Assert axe is not equiped
+    - Assert axe stats are removed
+    - Assert shield stats are added
+    - Press down
+    - Press down
+    - Press enter to remove shield
+    - Assert shield is not equiped
+    - Assert shield stats are removed
+==================================================
+Wear armor
+  Condition:
+    - Put 1 light armor in inventory
+    - Put 1 light helmet in inventory
+    - Put 1 heavy armor in inventory
+    - Put 1 heavy helmet in inventory
+  Steps:
+    - Press inventory
+    - Press right
+    - Press enter to equip light armor
+    - Assert armor is equiped
+    - Assert stats are updated
+    - Press down
+    - Press enter to equip helmet
+    - Assert helmet is equip
+    - Assert armor is still equiped
+    - Assert stats are updated
+    - Press down
+    - Press enter to equip heavy armor
+    - Assert heavy armor is equiped
+    - Assert stats are updated
+    - Press down
+    - Press enter to equip heavy helmet
+    - Assert heavy helmet is equiped
+    - Assert stats are updated
+    - Press drop
+    - Assert helmet is no equiped
+    - Assert stats are updated
+==================================================
+Wear talisman
+  Condition:
+    - Put 3 different talisman in inventory
+  Steps:
+    - Press inventory
+    - Press right, right, right, right, right
+    - Press enter to equip 1
+    - Assert 1 is equiped
+    - Assert you have buff 1
+    - Press down
+    - Press enter to equip 2
+    - Assert 1 and 2 are equiped
+    - Assert you have buff 1 and 2
+    - Press down
+    - Press enter to equip 3
+    - Assert 2 and 3 are equiped
+    - Assert you have buff 2 and 3
+    - Assert you don't have buff 1
+    - Press enter to unequip 3
+    - Assert you don't have 3 eauip
+    - Assert you dont have buff 3
+    - Press down
+    - Press enter to equip 1
+    - Assert 1 and 2 are equiped
+    - Assert you have buff 1 and 2
+    - Press drop
+    - Assert 1 is not equipped
+    - Assert you don't have buff 1
+==================================================
+Quaff potion
+  Condition:
+    - Spawn 1 potion near the player
+  Steps:
+    - Press inventory
+    - Press right, right, right
+    - Press quaff potion
+    - Assert last print is null
+    - Assert you are in inventory mode
+    - Press escape
+    - Press right
+    - Press pickup
+    - Press inventory
+    - Press quaff potion
+    - Assert last printed is you quaffed
+==================================================
+Read scroll
+  Condition:
+    - Spawn 1 buff scroll near the player
+  Steps:
+    - Press inventory
+    - Press right, right
+    - Press read scroll
+    - Assert last print is null
+    - Assert you are in inventory mode
+    - Press escape
+    - Press right
+    - Press pickup
+    - Press inventory
+    - Press read scroll
+    - Assert you read scroll
+==================================================
+Throw item
+  Condition:
+    - Spawn 1 javelin near the player
+    - Spawn a target near
+  Steps:
+    - Press inventory
+    - Press right, right, right, right
+    - Press throw
+    - Assert last print is null
+    - Assert you are in inventory mode
+    - Press escape
+    - Press right
+    - Press pickup
+    - Press inventory
+    - Press throw
+    - Assert you are in target mode
+==================================================
+
+=================== SHORTCUTS ====================
+==================================================
+Weapon shortcut
+  Condition:
+    - Put 2 weapons and 2 shields in inventory
+  Steps:
+    - Assign each item to shortcut
+    - Try use 1 shortcut
+    - Try use 5 shortcut (unused)
+    - Try use 2
+    - Try use 3
+    - Try use 4
+    - Try use 4 again
+    - Try drop 1
+    - Try use 1 again
+==================================================
+Scroll shortcut
+  Condition:
+    - Put 1 magic missile scroll
+    - Spawn dummy target outside of range
+  Steps:
+    - Assign scroll to 1
+    - Try use shortcut 1 (no target)
+    - Move in range of target
+    - Try use shortcut 2
+    - Try use shortcut 1
+    - Select target
+    - Assert no more scroll
+    - Try use 1 again
+==================================================
+Potion shortcut
+  Condition:
+    - Put 1 potion in inventory
+  Steps:
+    - Assign potion to 1
+    - Try use shortcut 2
+    - Try use shortcut 1
+    - Assert printed potion quaffed
+    - Assert no more potion
+    - Try use shortcut 1
+    - Assert printed no more
+==================================================
+Throwable shortcut
+  Condition:
+    - Put 1 throwable
+    - Spawn dummy target outside of range
+  Steps:
+    - Assign throwable to 1
+    - Try use shortcut 1 (no target)
+    - Move in range of target
+    - Try use shortcut 2
+    - Try use shortcut 1
+    - Select target
+    - Assert no more throwable
+    - Try use 1 again
+==================================================
+Invalid shortcut
+  Condition:
+    - Put 1 armor and 1 talisman in inventory
+  Steps:
+    - Try assign armor to 1
+    - Try assign talisman to 2
+    - Assert nothing happened
+==================================================
+
+===================== CHEST ======================
+==================================================
+Open and loot chest chest
+  Condition:
+    - Spawn a chest next to player with 3 items
+  Steps:
+    - Move against chest
+    - Wait 1 sec
+    - Check chest is open
+    - Check all items in it are displayed
+    - Take first item
+    - Check item is in inventory
+    - Close
+    - Open again
+    - Check taken item is not here
+    - Take all items
+    - Close
+    - Check chest disapeared
+==================================================
+Lockpick locked chest
+  Condition:
+    - Spawn chest next to player
+    - Give 2 lockpicks
+    - Set dice to 1
+  Steps:
+    - Move against chest
+    - Press YES
+    - Check not opened
+    - Check locked
+    - Move against chest
+    - Press YES
+    - Check not opened
+    - Check unlocked
+==================================================
+
+===================== STATS ======================
+==================================================
+AC
+==================================================
+HP
+==================================================
+HP max
+==================================================
+Resists
+==================================================
+Prot
+==================================================
+ToHit
+==================================================
+Damages
+==================================================
+Spell efficiency
+==================================================
+
+==================== LEVELING ====================
+==================================================
+Earn XP
+==================================================
+Levelup
+==================================================
+
+CHARACTER MENU
+improve skill
+improve magic skill
+choose feat
+choose skilled magic feat
+scrollig trhougt statuses
+
+SPELLS MENU
+scrolling
+categories
+cast spell
+
+STATUSES
+check status apply
+
+SPELLS
+cast firebolt
+cast bless
+cast heal
+cast magic missile
+cast sleep
+cast sunscorch
+cast spiritual hammer
+=> all x2 for saves check if needed
+
+THROWING
+Throw javelin
+Throw firebomb
+
