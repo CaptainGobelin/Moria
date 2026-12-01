@@ -42,7 +42,6 @@ const VIEW_RANGE = 8
 const CHAR_SKILLS = 0
 const CHAR_FEATS = 1
 const CHAR_STATUSES = 2
-const CHAR_RESTS = 2
 
 # DCs
 const DC_PER_TRAP = 4
