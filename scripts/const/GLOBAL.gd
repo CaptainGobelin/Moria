@@ -122,11 +122,14 @@ func isForSell(cell: Vector2) -> bool:
 	return itemsOnFloor[cell][FLOOR_TO_SELL]
 
 func dropItemOnFloor(idx: int, cell: Vector2, toSell: bool = false, price: int = 1, renewable: bool = false):
+	if not toSell and isForSell(cell):
+		return dropItemOnFloor(idx, cell + Utils.chooseRandom(Utils.neighbours), toSell, price, renewable)
 	if itemsOnFloor.has(cell):
 		if items[idx][IT_TYPE] == LO_TYPE or items[idx][IT_TYPE] == GO_TYPE:
 			for i in itemsOnFloor[cell][FLOOR_IDS]:
 				if items[i][IT_TYPE] == items[idx][IT_TYPE]:
 					items[i][IT_SPEC] += items[idx][IT_SPEC]
+					items.erase(idx)
 					return
 		itemsOnFloor[cell][FLOOR_IDS].append(idx)
 		var scene = instance_from_id(itemsOnFloor[cell][FLOOR_INST])
