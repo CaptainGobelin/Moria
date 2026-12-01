@@ -61,6 +61,7 @@ func removeStatus(entity, statusId: int) -> bool:
 			if entity.statuses[type].empty():
 				entity.statuses.erase(type)
 			return true
+	return false
 
 func removeTimedStatuses(entity, timing: int):
 	var statusToRemove = []
