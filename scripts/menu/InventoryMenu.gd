@@ -135,7 +135,7 @@ func _input(event):
 		close()
 	elif (event.is_action_released("ui_accept")) \
 	and (currentTab == GLOBAL.INV_WEAPONS or currentTab == GLOBAL.INV_ARMORS \
-	or currentTab == GLOBAL.INV_TALSMANS):
+	or currentTab == GLOBAL.INV_TALISMANS):
 		var selected = itemList.getSelected()
 		if selected == null:
 			return
@@ -174,7 +174,7 @@ func _input(event):
 		close()
 		Ref.character.throw(selected)
 	elif (event.is_action_released("assignShortcut")):
-		if currentTab == GLOBAL.INV_ARMORS or currentTab == GLOBAL.INV_TALSMANS:
+		if currentTab == GLOBAL.INV_ARMORS or currentTab == GLOBAL.INV_TALISMANS:
 			return
 		var selected = itemList.getSelected()
 		if selected == null:
@@ -216,7 +216,7 @@ func setTab(tab, row = 0, startRow = 0):
 		GLOBAL.INV_THROWINGS:
 			keyLabel.visible = true
 			itemList.init(Ref.character.inventory.getThrowingRows(), row, GLOBAL.TH_TYPE, startRow)
-		GLOBAL.INV_TALSMANS:
+		GLOBAL.INV_TALISMANS:
 			keyLabel.visible = false
 			itemList.init(Ref.character.inventory.getTalismanRows(), row, GLOBAL.TA_TYPE, startRow)
 		_:
@@ -237,7 +237,7 @@ func _on_ItemList_itemSelected(itemId):
 			simpleDescriptor.visible = true
 		GLOBAL.INV_THROWINGS:
 			simpleDescriptor.visible = true
-		GLOBAL.INV_TALSMANS:
+		GLOBAL.INV_TALISMANS:
 			tripleDescriptor.visible = true
 	if itemId != null:
 		var itemType = null
