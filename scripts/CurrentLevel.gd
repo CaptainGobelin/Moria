@@ -287,14 +287,16 @@ func dropItem():
 	var cell = getRandomFreeCell()
 	addLoot(cell, false)
 
-func addChest(cell: Vector2, rarityBonus: int):
+func addChest(cell: Vector2, rarityBonus: int, forceLockChance: float = 0.35, forceQuantity: int = -1):
 	var chest = chestScene.instance()
 	chests.add_child(chest)
 	chest.init(cell)
 	GLOBAL.chests[chest.get_instance_id()] = [cell, [], false, 0]
-	if randf() < 0.35:
+	if randf() < forceLockChance:
 		GLOBAL.chests[chest.get_instance_id()][GLOBAL.CH_LOCKED] = GLOBAL.DC_LOCK_CHEST + WorldHandler.getGlobalDc()
 	var quantity = randi() % 3 + 1
+	if forceQuantity != -1:
+		quantity = forceQuantity
 	for _i in range(quantity):
 		var rarity = WorldHandler.currentBiome + rarityBonus
 		for item in Ref.game.itemGenerator.generateItem(rarity):
