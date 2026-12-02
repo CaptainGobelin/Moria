@@ -289,6 +289,10 @@ func writeHiddenTrapDetected(name: String):
 	write(color("You detect " + Utils.addArticle(name) + "!", "yellow"))
 	lastPrinted = "writeHiddenTrapDetected"
 
+func writeDropItem(item: String):
+	write("You dropped " + item + ".")
+	lastPrinted = "writeDropItem"
+
 func writeNoLoot():
 	write("Nothing to pick up here.")
 	lastPrinted = "writeNoLoot"
