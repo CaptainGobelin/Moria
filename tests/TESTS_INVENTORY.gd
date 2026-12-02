@@ -124,16 +124,16 @@ const tests = {
 		[
 			["spawn_potion", 0, null],
 			["spawn_potion", 0, null],
-			["spawn_potion", 0, null],
-			["spawn_potion", 0, null],
-			["spawn_potion", 0, null],
+			["spawn_potion", 0, Vector2(11, 10)],
+			["spawn_potion", 0, Vector2(11, 10)],
+			["spawn_potion", 0, Vector2(11, 10)],
 		],
 		[
 			"inventory", "ui_right", "ui_right", "ui_right",
-			"dropItem", "assert_number_mode", "shortcut2", "ui_accept",
-			["assert_potions_in_bag", 3], ["assert_loots_under_character", 5],
-			"assert_normal_mode",
-			"dropItem", "shortcut5", "ui_accept",
+			"dropItem", "ui_cancel",
+			["assert_potions_in_bag", 0], ["assert_loots_under_character", 2],
+			"assert_normal_mode", "ui_right", "pickLoot", "ui_accept", "ui_left",
+			"inventory", "dropItem",
 			["assert_potions_in_bag", 0], ["assert_loots_under_character", 5],
 			"ui_cancel"
 		]
