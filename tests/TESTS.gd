@@ -98,6 +98,15 @@ func spawn_hidden_door(pos: Vector2):
 	Ref.currentLevel.dungeon.set_cellv(pos, GLOBAL.WALL_ID)
 	GLOBAL.hiddenDoors.append(pos)
 
+func spawn_chest(pos: Vector2, locked: bool):
+	Ref.currentLevel.addChest(pos, 0, 1.0 if locked else 0.0, 0)
+	# Fixed content: 0 is a weapon, 1 is a shield, 2 is an armor
+	var items = Ref.game.itemGenerator.getWeapon(Data.W_SHORTSWORD)
+	items.append_array(Ref.game.itemGenerator.getShield(Data.SH_BUCKLER))
+	items.append_array(Ref.game.itemGenerator.getArmor(Data.A_LEATHER))
+	GLOBAL.getChestByPos(pos)[GLOBAL.CH_CONTENT].append_array(items)
+	spawnedItems.append_array(items)
+
 func set_lockpicks(value: int):
 	Ref.character.inventory.updateLockpicks(value)
 
