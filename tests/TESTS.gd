@@ -1,8 +1,5 @@
 extends Node
 
-onready var tests_move = get_node("TESTS_MOVE")
-onready var tests_inventory = get_node("TESTS_INVENTORY")
-
 signal tested
 signal done
 
