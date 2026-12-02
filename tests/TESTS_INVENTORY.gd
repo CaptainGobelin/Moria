@@ -130,10 +130,10 @@ const tests = {
 		],
 		[
 			"inventory", "ui_right", "ui_right", "ui_right",
-			"dropItem", "ui_cancel",
+			"dropItem", "dropItem", "ui_cancel",
 			["assert_potions_in_bag", 0], ["assert_loots_under_character", 2],
 			"assert_normal_mode", "ui_right", "pickLoot", "ui_accept", "ui_left",
-			"inventory", "dropItem",
+			"inventory", "dropItem", "dropItem", "dropItem",
 			["assert_potions_in_bag", 0], ["assert_loots_under_character", 5],
 			"ui_cancel"
 		]
@@ -195,7 +195,7 @@ const tests = {
 			["assert_ca", 5], ["assert_prot", 4],
 			# Equip heavy helmet
 			"ui_down", "ui_accept", ["assert_equiped", 3],
-			["assert_ca", 6], ["assert_prot", 4],
+			["assert_ca", 5], ["assert_prot", 5],
 			# Drop heavy helmet
 			"dropItem", ["assert_not_equiped", 3],
 			["assert_ca", 5], ["assert_prot", 3],

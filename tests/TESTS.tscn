@@ -1,9 +1,11 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://tests/TESTS.gd" type="Script" id=1]
 [ext_resource path="res://tests/TESTS_MOVE.gd" type="Script" id=2]
 [ext_resource path="res://tests/TESTS_INVENTORY.gd" type="Script" id=3]
 [ext_resource path="res://tests/TESTS_SPELLS.gd" type="Script" id=4]
+[ext_resource path="res://tests/TESTS_SHORTCUTS.gd" type="Script" id=5]
+[ext_resource path="res://tests/TESTS_CHEST.gd" type="Script" id=6]
 
 [node name="TESTS" type="Node"]
 script = ExtResource( 1 )
@@ -16,3 +18,9 @@ script = ExtResource( 3 )
 
 [node name="TESTS_SPELLS" type="Node" parent="."]
 script = ExtResource( 4 )
+
+[node name="TESTS_CHEST" type="Node" parent="."]
+script = ExtResource( 6 )
+
+[node name="TESTS_SHORTCUTS" type="Node" parent="."]
+script = ExtResource( 5 )

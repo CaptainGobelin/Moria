@@ -736,7 +736,7 @@ const armors = {
 	A_PLATE: 		["Full plate",		5, 3, 6, 23, 5, false],
 	
 	A_CAP: 			["Leather cap",		0, 1, 2, 16, 2, true],
-	A_HELMET: 		["Horned helm",		1, 1, 5, 17, 4, true],
+	A_HELMET: 		["Horned helm",		1, 2, 5, 17, 4, true],
 }
 
 const armorDescriptions = {
