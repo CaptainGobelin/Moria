@@ -3,6 +3,10 @@ extends Node
 var shortcuts: Dictionary
 var shortcutsType: Dictionary
 
+func init():
+	shortcuts.clear()
+	shortcutsType.clear()
+
 func assign(key: int, category: int, item: int):
 	for k in shortcuts.keys():
 		if shortcuts[k] == item:
