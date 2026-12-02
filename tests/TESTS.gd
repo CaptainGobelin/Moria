@@ -101,6 +101,9 @@ func spawn_hidden_door(pos: Vector2):
 func set_lockpicks(value: int):
 	Ref.character.inventory.updateLockpicks(value)
 
+func set_skill(skill: int, value: int):
+	Ref.character.skills.skills[skill] = value
+
 func spawn_weapon(id: int, pos):
 	var items = Ref.game.itemGenerator.getWeapon(id)
 	if pos != null:
@@ -135,6 +138,11 @@ func spawn_talisman(id: int, pos):
 			GLOBAL.dropItemOnFloor(item, pos)
 	else:
 		Ref.character.pickItem(items)
+	spawnedItems.append_array(items)
+
+func spawn_enchanted_talisman(id: int, enchant: int):
+	var items = Ref.game.itemGenerator.getTalisman(id, [enchant])
+	Ref.character.pickItem(items)
 	spawnedItems.append_array(items)
 
 func spawn_potion(id: int, pos):
