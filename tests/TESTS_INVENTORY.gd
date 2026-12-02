@@ -105,41 +105,130 @@ const tests = {
 		"Drop single item",
 		Vector2(10, 10),
 		[
-
+			["spawn_weapon", Data.W_SHORTSWORD, null],	# 0
+			["spawn_weapon", Data.W_SHORTSWORD, null],	# 1
 		],
-		[]
+		[
+			"inventory", "dropItem",
+			"assert_last_printed_drop", ["assert_item_under_character", 0],
+			["assert_weapon_not_in_bag", 0], "assert_inventory_mode",
+			"fake_last_printed", "dropItem",
+			"assert_last_printed_drop", ["assert_item_under_character", 1],
+			["assert_weapon_not_in_bag", 1],
+			"ui_cancel"
+		]
 	],
 	8: [
 		"Drop stackable items",
 		Vector2(10, 10),
 		[
-
+			["spawn_potion", 0, null],
+			["spawn_potion", 0, null],
+			["spawn_potion", 0, null],
+			["spawn_potion", 0, null],
+			["spawn_potion", 0, null],
 		],
-		[]
+		[
+			"inventory", "ui_right", "ui_right", "ui_right",
+			"dropItem", "assert_number_mode", "shortcut2", "ui_accept",
+			["assert_potions_in_bag", 3], ["assert_loots_under_character", 5],
+			"assert_normal_mode",
+			"dropItem", "shortcut5", "ui_accept",
+			["assert_potions_in_bag", 0], ["assert_loots_under_character", 5],
+			"ui_cancel"
+		]
 	],
 	9: [
 		"Wear weapon",
 		Vector2(10, 10),
 		[
-
+			["set_skill", Data.SK_COMBAT, 2],
+			["spawn_weapon", Data.W_SHORTSWORD, null],		# 0: 2d4
+			["spawn_shield", Data.SH_BUCKLER, null],		# 1: CA 1
+			["spawn_weapon", Data.W_DAGGER, null],			# 2: 1d4
+			["spawn_weapon", Data.W_FELLING_AXE, null],		# 3: 1d12, 2H
 		],
-		[]
+		[
+			"inventory",
+			# Equip sword
+			"ui_accept", ["assert_equiped", 0], ["assert_damage", Vector2(2, 4)],
+			# Equip shield
+			"ui_down", "ui_accept", ["assert_equiped", 1], ["assert_equiped", 0],
+			["assert_ca", 1],
+			# Equip dagger
+			"ui_down", "ui_accept", ["assert_equiped", 2], ["assert_equiped", 1],
+			["assert_damage", Vector2(1, 4)],
+			# Drop equiped dagger (unarmed is 1d1)
+			"dropItem", ["assert_damage", Vector2(1, 1)],
+			["assert_weapon_not_in_bag", 2], ["assert_item_under_character", 2],
+			# Equip 2H axe (the cursor stays on row 3, which is now the axe)
+			"ui_accept", ["assert_equiped", 3], ["assert_equiped", 1],
+			["assert_ca", 0], ["assert_damage", Vector2(1, 12)],
+			# Remove 2H axe
+			"ui_accept", ["assert_not_equiped", 3],
+			["assert_damage", Vector2(1, 1)], ["assert_ca", 1],
+			# Remove shield (down from the last row loops back to the top)
+			"ui_down", "ui_down", "ui_accept", ["assert_not_equiped", 1],
+			["assert_ca", 0],
+			"ui_cancel"
+		]
 	],
 	10: [
 		"Wear armor",
 		Vector2(10, 10),
 		[
-
+			["set_skill", Data.SK_ARMOR, 5],
+			["spawn_armor", Data.A_LEATHER, null],	# 0: light armor, CA 4, prot 1
+			["spawn_armor", Data.A_CAP, null],		# 1: light helmet, CA 0, prot 1
+			["spawn_armor", Data.A_PLATE, null],	# 2: heavy armor, CA 5, prot 3
+			["spawn_armor", Data.A_HELMET, null],	# 3: heavy helmet, CA 1, prot 1
 		],
-		[]
+		[
+			"inventory", "ui_right",
+			# Equip light armor
+			"ui_accept", ["assert_equiped", 0], ["assert_ca", 4], ["assert_prot", 1],
+			# Equip light helmet
+			"ui_down", "ui_accept", ["assert_equiped", 1], ["assert_equiped", 0],
+			["assert_ca", 4], ["assert_prot", 2],
+			# Equip heavy armor
+			"ui_down", "ui_accept", ["assert_equiped", 2],
+			["assert_ca", 5], ["assert_prot", 4],
+			# Equip heavy helmet
+			"ui_down", "ui_accept", ["assert_equiped", 3],
+			["assert_ca", 6], ["assert_prot", 4],
+			# Drop heavy helmet
+			"dropItem", ["assert_not_equiped", 3],
+			["assert_ca", 5], ["assert_prot", 3],
+			"ui_cancel"
+		]
 	],
 	11: [
 		"Wear talisman",
 		Vector2(10, 10),
 		[
-
+			["spawn_enchanted_talisman", 0, Data.ENCH_FIRE_RESIST_1],	# 0: talisman 1
+			["spawn_enchanted_talisman", 1, Data.ENCH_POIS_RESIST_1],	# 1: talisman 2
+			["spawn_enchanted_talisman", 3, Data.ENCH_MIND],			# 2: talisman 3
 		],
-		[]
+		[
+			"inventory", "ui_right", "ui_right", "ui_right", "ui_right", "ui_right",
+			# Equip 1
+			"ui_accept", ["assert_equiped", 0], ["assert_buff", 0],
+			# Equip 2
+			"ui_down", "ui_accept", ["assert_equiped", 0], ["assert_equiped", 1],
+			["assert_buff", 0], ["assert_buff", 1],
+			# Equip 3
+			"ui_down", "ui_accept", ["assert_equiped", 1], ["assert_equiped", 2],
+			["assert_buff", 1], ["assert_buff", 2], ["assert_no_buff", 0],
+			# Unequip 3
+			"ui_accept", ["assert_not_equiped", 2], ["assert_no_buff", 2],
+			# Equip 1 (down from the last row loops back to the top)
+			"ui_down", "ui_accept", ["assert_equiped", 0], ["assert_equiped", 1],
+			["assert_buff", 0], ["assert_buff", 1],
+			# Drop 1
+			"dropItem", ["assert_not_equiped", 0], ["assert_no_buff", 0],
+			"ui_cancel"
+		]
 	],
 	12: [
 		"Quaff potion",
@@ -230,6 +319,51 @@ func assert_two_loots(testId: int, cell: Vector2):
 
 func assert_weapon_in_bag(testId: int, id: int):
 	assert(Ref.character.inventory.weapons.has(get_parent().spawnedItems[id]))
+
+func assert_weapon_not_in_bag(testId: int, id: int):
+	assert(not Ref.character.inventory.weapons.has(get_parent().spawnedItems[id]))
+
+func assert_last_printed_drop(testId: int):
+	assert(Ref.ui.lastPrinted == "writeDropItem")
+
+func assert_item_under_character(testId: int, id: int):
+	var cell = Ref.character.pos
+	assert(GLOBAL.itemsOnFloor.has(cell))
+	assert(GLOBAL.itemsOnFloor[cell][GLOBAL.FLOOR_IDS].has(get_parent().spawnedItems[id]))
+
+func assert_loots_under_character(testId: int, count: int):
+	var cell = Ref.character.pos
+	assert(GLOBAL.itemsOnFloor.has(cell))
+	assert(GLOBAL.itemsOnFloor[cell][GLOBAL.FLOOR_IDS].size() == count)
+
+func assert_equiped(testId: int, id: int):
+	assert(isEquiped(get_parent().spawnedItems[id]))
+
+func assert_not_equiped(testId: int, id: int):
+	assert(not isEquiped(get_parent().spawnedItems[id]))
+
+func assert_damage(testId: int, dice: Vector2):
+	assert(Ref.character.stats.dmgDices[0].dice.n == dice.x)
+	assert(Ref.character.stats.dmgDices[0].dice.d == dice.y)
+
+func assert_ca(testId: int, value: int):
+	assert(Ref.character.stats.ca == value)
+
+func assert_prot(testId: int, value: int):
+	assert(Ref.character.stats.prot == value)
+
+func assert_buff(testId: int, id: int):
+	assert(Ref.character.enchants.has(get_parent().spawnedItems[id]))
+
+func assert_no_buff(testId: int, id: int):
+	assert(not Ref.character.enchants.has(get_parent().spawnedItems[id]))
+
+func isEquiped(itemId: int) -> bool:
+	var inventory = Ref.character.inventory
+	for slots in [inventory.currentWeapon, inventory.currentArmor, inventory.currentTalismans]:
+		if slots.x == itemId or slots.y == itemId:
+			return true
+	return false
 
 func assert_potions_in_bag(testId: int, count: int):
 	assert(Ref.character.inventory.potions.size() == count)
