@@ -258,7 +258,7 @@ func dropItem(idx):
 			inventory.throwings.erase(idx)
 			shortcuts.refreshShortcuts(item[GLOBAL.IT_STACK])
 	GLOBAL.dropItemOnFloor(idx, pos)
-	Ref.ui.write("You dropped " + Utils.addArticle(item[GLOBAL.IT_NAME]) + ".")
+	Ref.ui.writeDropItem(Utils.addArticle(item[GLOBAL.IT_NAME]))
 
 func unequipItem(idx):
 	var item = GLOBAL.items[idx]
