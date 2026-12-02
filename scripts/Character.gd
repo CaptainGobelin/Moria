@@ -27,6 +27,7 @@ func init(newCharClass: int, isCreation: bool = true):
 	if isCreation:
 		skills.init(charClass)
 		inventory.init(charClass)
+		shortcuts.init()
 #	for i in range(14):
 #		spells.learnSpell(Data.spells.keys()[2 * i])
 
