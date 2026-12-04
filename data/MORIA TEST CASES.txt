@@ -602,7 +602,39 @@ Lockpick locked chest
 
 ===================== STATS ======================
 ==================================================
-AC
+AC Miss
+  Condition:
+    - Fake dice to 1
+    - Spawn dummy target next to player
+    - Put 1 throwable in inventory
+    - Set player AC to 2
+    - Set player Hit to 0
+    - Set dummy paralyzed for 1 turn
+  Steps:
+    - Move against target
+    - Check the player missed the target
+    - Wait
+    - Check the target missed the player
+    - Move down
+    - Throw item to dummy
+    - Check the player missed the target
+==================================================
+AC Hit
+  Condition:
+    - Fake dice to 2
+    - Spawn dummy target next to player
+    - Put 1 throwable in inventory
+    - Set player AC to 2
+    - Set player Hit to 0
+    - Set dummy paralyzed for 1 turn
+  Steps:
+    - Move against target
+    - Check the player hit the target
+    - Wait
+    - Check the target hit the player
+    - Move down
+    - Throw item to dummy
+    - Check the player hit the target
 ==================================================
 HP
 ==================================================
