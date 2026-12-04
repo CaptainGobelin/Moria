@@ -1,0 +1,83 @@
+============================== MORIA  v0.1 ==============================
+
+  Run seed: 123456789
+  
+  Toto the Fighter, level 4 (XP 10/54)
+      Began their journey on Mar 18, 2014
+	  Died during their exploration of the Caverns IV
+	  Slayed by a Gobelin on Mar 19, 2014
+
+  HP   : 25/50             rSlash      .          rFire       * * .
+  Hit  :    +2             rBlunt      *          rIce        * * .     
+  AC   :     4             rPoison     * * .      rLightning  * * .
+  Prot :    12             rMagic      .          rRadiant    * * .
+  
+  Fatigue  :     452/1250            Golds     :  54 (found 120)
+  Damages  :      1d8+2d4            Lockpicks :   2 (found  12)
+  Injuries :   Head, Left eye
+
+(Skills & Feats)
+  Combat      **...      Evocation   .....       Feats:
+  Armor       **...      Enchantment .....         Trained soldier
+  Physics     **...      Abjuration  .....         Shield master
+  Willpower   **...      Divination  .....         Thrower
+  Thievery    **...      Conjuration .....
+  Perception  **...
+  
+(Spell list)
+  Magic Missile           [2/20]          Protection from poison  [2/20]
+  Protection from poison [12/20]
+ 
+(Inventory)
+  Main hand     : Staff of empowerment
+  Off hand      : <empty>
+  Body          : Robe
+  Head          : <empty>
+  Talisman 1    : Ring of the arcanist
+  Talisman 2    : Boots of fire resistance (not attuned)
+  
+(Backpack)
+  the rest of the stuff in two columns by categories (Weapons, Armors, etc)
+  
+(Last moments)
+  <125> Lorem ipsum
+  <125> Lorem ipsum
+  <125> Lorem ipsum
+  <125> Lorem ipsum
+  <125> Lorem ipsum
+  <125> Lorem ipsum
+  <125> Lorem ipsum
+  <125> Lorem ipsum
+  <125> Lorem ipsum
+  
+(Statistics)
+  Actions \ Level range       |  1-2  |  3-4  |  5-6  |  7-8  |  TOTAL  
+  ----------------------------+-------+-------+-------+-------+---------
+  Melee attacks hits          |     0 |     0 |     0 |     0 |       0 
+  Melee attacks misses        |     0 |     0 |     0 |     0 |       0 
+  Throwned items              |     0 |     0 |     0 |     0 |       0 
+  Monsters killed             |     0 |     0 |     0 |     0 |       0 
+  Damaged received            |     0 |     0 |     0 |     0 |       0 
+  Total injuries              |     0 |     0 |     0 |     0 |       0 
+  Lvl 1 spells casted         |     0 |     0 |     0 |     0 |       0 
+  Lvl 2 spells casted         |     0 |     0 |     0 |     0 |       0 
+  Lvl 3 spells casted         |     0 |     0 |     0 |     0 |       0 
+  Potions quaffed             |     0 |     0 |     0 |     0 |       0 
+  Scrolls read                |     0 |     0 |     0 |     0 |       0 
+  Searches                    |     0 |     0 |     0 |     0 |       0 
+  Traps discovered            |     0 |     0 |     0 |     0 |       0 
+  Traps triggered             |     0 |     0 |     0 |     0 |       0 
+  Secret doors discovered     |     0 |     0 |     0 |     0 |       0 
+  Locks picked                |     0 |     0 |     0 |     0 |       0 
+
+(Kill list)
+   25 Goblins              2 Giant snakes          1 Cavern troll
+    2 Giant leaches        1 Lesser skeleton
+
+(History)
+      0 | Dun 1 | Began their journey.
+      0 | Dun 1 | Reached level 1.
+      0 | Dun 1 | Entered the Dungeon.
+
+  Dun, Cav, Vol, Cry, Min, Aby
+  prints: lvl up, biomes, bosses, special floor, special rooms, curses, rests
