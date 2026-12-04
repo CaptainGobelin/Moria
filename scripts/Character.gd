@@ -85,6 +85,9 @@ func moveAsync(movement):
 				GeneralEngine.newTurn()
 		"monster":
 			if cellState[2].status == "help":
+				if statuses.has(Data.STATUS_IMMOBILE):
+					Ref.ui.writeCannotMove()
+					return
 				cellState[2].setPosition(pos)
 				cellState[2].skipNextTurn = true
 				move(movement)
@@ -94,7 +97,10 @@ func moveAsync(movement):
 		"npc":
 			cellState[2].speak()
 			GeneralEngine.newTurn()
-		"pass": 
+		"pass":
+			if statuses.has(Data.STATUS_IMMOBILE):
+				Ref.ui.writeCannotMove()
+				return
 			Ref.ui.askToChangeFloor()
 			Ref.ui.askForYesNo(Ref.game)
 			var coroutineReturn = yield(Ref.ui, "coroutine_signal")
@@ -121,8 +127,14 @@ func moveAsync(movement):
 						GLOBAL.chests[cellState[2]][GLOBAL.CH_LOCKED] = 0
 						Ref.game.chestMenu.open(cellState[2])
 		"entry":
+			if statuses.has(Data.STATUS_IMMOBILE):
+				Ref.ui.writeCannotMove()
+				return
 			Ref.ui.writeNoGoingBack()
 		"passage":
+			if statuses.has(Data.STATUS_IMMOBILE):
+				Ref.ui.writeCannotMove()
+				return
 			if Ref.game.autoexplore:
 				Ref.game.setAutoExplore(false)
 			elif Ref.currentLevel.levelBuffer.currentLevel == "main":
