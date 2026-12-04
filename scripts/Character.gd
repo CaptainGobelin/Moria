@@ -361,6 +361,7 @@ func getRandomCloseCell():
 	var result = Utils.chooseRandom(currentVision)
 	while randf() > (1.0 / float(Utils.dist(pos, result))) or pos == result:
 		result = Utils.chooseRandom(currentVision)
+	currentVision.erase(result)
 	return result
 
 func getDisplaYStatusList() -> Array:
