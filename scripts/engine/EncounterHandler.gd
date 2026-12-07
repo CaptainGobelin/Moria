@@ -36,6 +36,7 @@ func createEncounters() -> float:
 			for _j in range(k):
 				var nearCell = getNearFreeCell(cell)
 				if nearCell != null:
+					exclusions.append(nearCell)
 					monsters.append(Ref.currentLevel.spawnMonster(m[Data.ENC_MO_TYPE], nearCell))
 					encounterCR += CRmult * Data.monsters[m[Data.ENC_MO_TYPE]][Data.MO_CR]
 					CRmult *= 0.75
@@ -47,7 +48,8 @@ func createEncounters() -> float:
 		totalCR += encounterCR
 		for i in range(-3, 4):
 			for j in range(-3, 4):
-				exclusions.append(Vector2(cell.x+i, cell.y+j))
+				if not exclusions.has(Vector2(cell.x+i, cell.y+j)):
+					exclusions.append(Vector2(cell.x+i, cell.y+j))
 				#DEBUG
 				Ref.currentLevel.get_node("Debug/Enemies").set_cellv(Vector2(cell.x+i, cell.y+j), 1)
 	print("CR: " + String(totalCR) + " (Diff: " + String(WorldHandler.diffCR) + ")")
