@@ -95,6 +95,8 @@ func newFloor():
 				var pos = t[randi() % t.size()]
 				for cell in decorator.getTrapPattern():
 					var trapPos = pos + cell
+					if Utils.dist(exits[0], trapPos) < 5:
+						continue
 					if t.has(trapPos):
 						if array[trapPos.x][trapPos.y] == GLOBAL.FLOOR_ID:
 							Ref.currentLevel.placeTrap(trapPos)
