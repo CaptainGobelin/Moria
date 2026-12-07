@@ -40,11 +40,11 @@ func refresh_view():
 	clearFog()
 	GLOBAL.targets.clear()
 	Ref.character.currentVision.clear()
+	var pos = Ref.character.pos
 	var seen: Dictionary = {}  # cell -> isCellFree result
 	for i in range(-GLOBAL.VIEW_RANGE+1, GLOBAL.VIEW_RANGE):
 		for j in range(-GLOBAL.VIEW_RANGE+1, GLOBAL.VIEW_RANGE):
 			if pow(i, 2) + pow(j, 2) <= pow(GLOBAL.VIEW_RANGE, 2):
-				var pos = Ref.character.pos
 				var points = Ref.game.pathfinder.get_line(pos, pos+Vector2(i,j))
 				var currentPath = []
 				for p in points:
@@ -59,7 +59,7 @@ func refresh_view():
 					shadows.set_cellv(p, 1)
 					shadows.update_bitmask_area(p)
 					underShadows.set_cellv(p, 1)
-					if pow(i, 2) + pow(j, 2) <= 16:
+					if (pos - p).length_squared() <= 16:
 						if !searched[p.x][p.y]:
 							Ref.character.rollPerception(p)
 							searched[p.x][p.y] = true
