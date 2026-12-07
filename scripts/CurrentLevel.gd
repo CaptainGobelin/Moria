@@ -40,6 +40,7 @@ func refresh_view():
 	clearFog()
 	GLOBAL.targets.clear()
 	Ref.character.currentVision.clear()
+	var seen: Dictionary = {}  # cell -> isCellFree result
 	for i in range(-GLOBAL.VIEW_RANGE+1, GLOBAL.VIEW_RANGE):
 		for j in range(-GLOBAL.VIEW_RANGE+1, GLOBAL.VIEW_RANGE):
 			if pow(i, 2) + pow(j, 2) <= pow(GLOBAL.VIEW_RANGE, 2):
@@ -48,6 +49,11 @@ func refresh_view():
 				var currentPath = []
 				for p in points:
 					currentPath.append(p)
+					if seen.has(p):
+						if !seen[p][3]:
+							break
+						else:
+							continue
 					fog.set_cellv(p, 0)
 					fog.update_bitmask_area(p)
 					shadows.set_cellv(p, 1)
@@ -63,10 +69,10 @@ func refresh_view():
 							m.awake()
 							if !GLOBAL.targets.has(m.get_instance_id()):
 								GLOBAL.targets[m.get_instance_id()] = currentPath.duplicate()
-					var vision = isCellFree(p)
-					if !vision[3]:
+					seen[p] = isCellFree(p)
+					if !seen[p][3]:
 						break
-					if vision[0] and not Ref.character.currentVision.has(p):
+					if seen[p][0] and not Ref.character.currentVision.has(p):
 						Ref.character.currentVision.append(p)
 	for m in monsters.get_children():
 		if fog.get_cellv(m.pos) == 0:
