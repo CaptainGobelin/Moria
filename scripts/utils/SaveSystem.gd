@@ -361,12 +361,12 @@ func loadGlobals(dict: Dictionary):
 		for itemId in item[GLOBAL.FLOOR_IDS]:
 			GLOBAL.dropItemOnFloor(itemId, pilePos, item[GLOBAL.FLOOR_TO_SELL], item[GLOBAL.FLOOR_PRICE], item[GLOBAL.FLOOR_RENEWABLE])
 		GLOBAL.itemsOnFloor[pilePos][GLOBAL.FLOOR_EXP] = item[GLOBAL.FLOOR_EXP]
-	GLOBAL.chests.clear()
+	GLOBAL.clearChests()
 	for c in dict["chests"].values():
 		var chest = chestScene.instance()
 		Ref.currentLevel.chests.add_child(chest)
 		chest.init(c[0])
-		GLOBAL.chests[chest.get_instance_id()] = c
+		GLOBAL.addChest(chest.get_instance_id(), c)
 	GLOBAL.hiddenDoors = dict["hiddenDoors"]
 	GLOBAL.lockedDoors = dict["lockedDoors"]
 	GLOBAL.testedDoors = dict["testedDoors"]
