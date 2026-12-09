@@ -160,12 +160,24 @@ const CH_CONTENT = 1
 const CH_OPENED = 2
 const CH_LOCKED = 3
 var chests: Dictionary = {}
+# Index is pos, content is the chest ID
+var chestByPos: Dictionary = {}
 
-func getChestByPos(cell: Vector2):
-	for chest in chests.values():
-		if chest[CH_POS] == cell:
-			return chest
-	return null
+func addChest(id: int, chest: Array):
+	assert(!chests.has(id))
+	assert(!chestByPos.has(chest[CH_POS]))
+	chests[id] = chest
+	chestByPos[chest[CH_POS]] = id
+
+func removeChest(id: int):
+	assert(chests.has(id))
+	assert(chestByPos.get(chests[id][CH_POS]) == id)
+	chestByPos.erase(chests[id][CH_POS])
+	chests.erase(id)
+
+func clearChests():
+	chests.clear()
+	chestByPos.clear()
 
 # Statuses
 const ST_NAME = 0
