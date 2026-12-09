@@ -37,9 +37,8 @@ func setPosition(newPos):
 	refreshMapPosition()
 	Ref.ui.write(Ref.currentLevel.getLootMessage(pos))
 	if GLOBAL.trapsByPos.has(pos):
-		var trap = GLOBAL.getTrapByPos(pos)
-		if trap.hidden:
-			TrapEngine.trigger(trap, self)
+		if GLOBAL.traps[GLOBAL.TR_HIDDEN]:
+			TrapEngine.trigger(pos, self)
 
 func isContact(entity, testPos: Vector2 = pos) -> bool:
 	if entity.is_in_group("Boss"):
@@ -53,9 +52,8 @@ func move(movement):
 	refreshMapPosition()
 	Ref.ui.write(Ref.currentLevel.getLootMessage(pos))
 	if GLOBAL.trapsByPos.has(pos):
-		var trap = GLOBAL.getTrapByPos(pos)
-		if trap.hidden:
-			TrapEngine.trigger(trap, self)
+		if GLOBAL.traps[GLOBAL.TR_HIDDEN]:
+			TrapEngine.trigger(pos, self)
 
 func moveAsync(movement):
 	var cellState = Ref.currentLevel.isCellFree(pos + movement)
@@ -347,7 +345,8 @@ func rollPerception(cell: Vector2, malus: int = 0):
 	if perceptionRoll >= GLOBAL.DC_PER_TRAP + WorldHandler.getGlobalDc():
 		# Detect traps
 		if GLOBAL.trapsByPos.has(cell):
-			TrapEngine.reveal(cell)
+			if GLOBAL.traps[GLOBAL.TR_HIDDEN]:
+				TrapEngine.reveal(cell)
 	if perceptionRoll >= GLOBAL.DC_PER_DOOR + WorldHandler.getGlobalDc():
 		# Detect doors
 		Ref.currentLevel.discoverDoor(cell)
