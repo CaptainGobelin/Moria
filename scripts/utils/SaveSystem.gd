@@ -314,7 +314,7 @@ func saveTraps() -> Dictionary:
 	}
 
 func loadTraps(dict: Dictionary):
-	GLOBAL.trapsByPos.clear()
+	GLOBAL.clearTraps()
 	for t in dict["traps"]:
 		var trap = trapScene.instance()
 		Ref.currentLevel.traps.add_child(trap)
@@ -323,7 +323,7 @@ func loadTraps(dict: Dictionary):
 			trap.reveal(false)
 		elif t[3]:
 			trap.disable()
-			GLOBAL.trapsByPos.erase(trap.pos)
+		GLOBAL.addTrap(trap.get_instance_id(), [t[1], t[0], Data.traps[t[1]][Data.TR_NAME], t[2], t[3]])
 
 func saveItems() -> Dictionary:
 	var items: Dictionary = {}
