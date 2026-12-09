@@ -202,12 +202,34 @@ const ST_DISPEL = 9
 var statuses: Dictionary = {}
 
 # Traps
+const TR_POS = 0
+const TR_TYPE = 1
+const TR_NAME = 2
+const TR_HIDDEN = 3
+const TR_TRIGGERED = 4
+var traps: Dictionary = {}
 var trapsByPos: Dictionary = {}
 
-func getTrapByPos(cell: Vector2) -> Trap:
+func addTrap(id: int, trap: Array):
+	assert(!traps.has(id))
+	assert(!trapsByPos.has(trap[TR_POS]))
+	traps[id] = trap
+	trapsByPos[trap[TR_POS]] = id
+
+func removeTrap(id: int):
+	assert(traps.has(id))
+	assert(trapsByPos.get(traps[id][TR_POS]) == id)
+	trapsByPos.erase(traps[id][TR_POS])
+	traps.erase(id)
+
+func clearTraps():
+	traps.clear()
+	trapsByPos.clear()
+
+func getTrapByPos(cell: Vector2):
 	if !trapsByPos.has(cell):
 		return null
-	return instance_from_id(trapsByPos[cell]) as Trap
+	return traps[trapsByPos[cell]]
 
 # Doors
 var hiddenDoors: Array = []
