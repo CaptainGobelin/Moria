@@ -95,7 +95,7 @@ func refresh_view():
 		if Ref.character.statuses.has(Data.STATUS_REVEAL_TRAPS):
 			if fog.get_cellv(t.pos) == 0:
 				TrapEngine.reveal(t.pos)
-			elif t.hidden:
+			elif GLOBAL.getTrapByPos(t.pos)[GLOBAL.TR_HIDDEN]:
 				t.mask.visible = true
 	for l in loots.get_children():
 		l.mask.visible = false
