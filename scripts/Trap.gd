@@ -1,8 +1,6 @@
 extends Node2D
 class_name Trap
 
-onready var effectScene = preload("res://scenes/Effect.tscn")
-
 onready var sprite = get_node("Sprite")
 onready var mask = get_node("Mask")
 
@@ -33,7 +31,3 @@ func reveal(playEffect: bool = true):
 	hidden = false
 	sprite.visible = true
 	mask.visible = false
-	if playEffect:
-		var effect = effectScene.instance()
-		Ref.currentLevel.effects.add_child(effect)
-		effect.play(pos, Effect.CIRCLE)
