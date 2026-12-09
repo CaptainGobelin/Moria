@@ -29,7 +29,6 @@ func saveGame():
 	file.store_var(saveNpcs(), true)
 	file.store_var(saveCharacter(), true)
 	file.store_var(saveLevelBuffer(), true)
-	file.store_var(saveTraps(), true)
 	file.store_var(saveEngine(), true)
 	file.store_var(saveUI(), true)
 	file.close()
@@ -54,7 +53,6 @@ func loadGame(charName: String):
 	loadNpcs(file.get_var(true))
 	loadCharacter(file.get_var(true))
 	loadLevelBuffer(file.get_var(true))
-	loadTraps(file.get_var(true))
 	loadEngine(file.get_var(true))
 	loadUI(file.get_var(true))
 	file.close()
@@ -305,26 +303,6 @@ func loadNpcs(dict: Dictionary):
 		npc.spokeIntro = n["spokeIntro"]
 		npc.spokeWelcome = n["spokeWelcome"]
 
-func saveTraps() -> Dictionary:
-	var result = []
-	for t in Ref.currentLevel.traps.get_children():
-		result.append([t.type, t.pos, t.hidden, t.disabled])
-	return {
-		"traps": result
-	}
-
-func loadTraps(dict: Dictionary):
-	GLOBAL.clearTraps()
-	for t in dict["traps"]:
-		var trap = trapScene.instance()
-		Ref.currentLevel.traps.add_child(trap)
-		trap.init(t[0], t[1])
-		if not t[2]:
-			trap.reveal(false)
-		elif t[3]:
-			trap.disable()
-		GLOBAL.addTrap(trap.get_instance_id(), [t[1], t[0], Data.traps[t[1]][Data.TR_NAME], t[2], t[3]])
-
 func saveItems() -> Dictionary:
 	var items: Dictionary = {}
 	for i in GLOBAL.items.keys():
@@ -349,6 +327,7 @@ func saveGlobals() -> Dictionary:
 	return {
 		"itemsOnFloor": GLOBAL.itemsOnFloor,
 		"chests": GLOBAL.chests,
+		"traps": GLOBAL.traps,
 		"hiddenDoors": GLOBAL.hiddenDoors,
 		"lockedDoors": GLOBAL.lockedDoors,
 		"testedDoors": GLOBAL.testedDoors,
@@ -367,6 +346,12 @@ func loadGlobals(dict: Dictionary):
 		Ref.currentLevel.chests.add_child(chest)
 		chest.init(c[0])
 		GLOBAL.addChest(chest.get_instance_id(), c)
+	GLOBAL.clearTraps()
+	for t in dict["traps"].values():
+		var trap = trapScene.instance()
+		traps.add_child(trap)
+		trap.init(t[0], t[1], t[3], t[4])
+		GLOBAL.addTrap(trap.get_instance_id(), [t[0], t[1], t[2], t[3], t[4]])
 	GLOBAL.hiddenDoors = dict["hiddenDoors"]
 	GLOBAL.lockedDoors = dict["lockedDoors"]
 	GLOBAL.testedDoors = dict["testedDoors"]
