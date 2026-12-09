@@ -7,13 +7,17 @@ func playEffect(pos: Vector2, type: int):
 	Ref.currentLevel.effects.add_child(effect)
 	effect.play(pos, type)
 
-func trigger(trap: Trap, entity):
-	Ref.ui.writeTriggerTrap(trap.trapName)
-	match trap.type:
+func trigger(cell: Vector2, entity):
+	if !GLOBAL.trapsByPos.has(cell):
+		return
+	var trapId = GLOBAL.trapsByPos[cell]
+	Ref.ui.writeTriggerTrap(GLOBAL.traps[trapId][GLOBAL.TR_NAME])
+	match GLOBAL.traps[trapId][GLOBAL.TR_TYPE]:
 		Data.TR_DART:
 			entity.takeHit(null, [GeneralEngine.dmgDice(1, 4, 0, Data.DMG_SLASH)])
-	GLOBAL.trapsByPos.erase(trap.pos)
-	trap.disable()
+	GLOBAL.traps[trapId][GLOBAL.TR_HIDDEN] = false
+	GLOBAL.traps[trapId][GLOBAL.TR_TRIGGERED] = true
+	instance_from_id(trapId).disable()
 
 func reveal(cell: Vector2):
 	if !GLOBAL.trapsByPos.has(cell):
@@ -21,6 +25,7 @@ func reveal(cell: Vector2):
 	var trapId = GLOBAL.trapsByPos[cell]
 	if !GLOBAL.traps[trapId][GLOBAL.TR_HIDDEN]:
 		return
+	GLOBAL.traps[trapId][GLOBAL.TR_HIDDEN] = false
 	instance_from_id(trapId).reveal()
 	playEffect(cell, Effect.CIRCLE)
-	Ref.ui.writeHiddenTrapDetected(trap.trapName)
+	Ref.ui.writeHiddenTrapDetected(GLOBAL.traps[trapId][GLOBAL.TR_NAME])
