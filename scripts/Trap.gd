@@ -10,7 +10,7 @@ var type: int
 var trapName: String
 var pos: Vector2
 
-func init(trapType: int, trapPos: Vector2):
+func init(trapType: int, trapPos: Vector2, toHide: bool = true, toTrigger: bool = false):
 	type = trapType
 	pos = trapPos
 	trapName = Data.traps[type][Data.TR_NAME]
@@ -18,7 +18,10 @@ func init(trapType: int, trapPos: Vector2):
 	sprite.frame = Data.traps[type][Data.TR_ICON]
 	sprite.visible = false
 	mask.visible = false
-	GLOBAL.trapsByPos[pos] = get_instance_id()
+	if !toHide:
+		reveal()
+	if toTrigger:
+		disable()
 
 func disable():
 	sprite.frame += 1
