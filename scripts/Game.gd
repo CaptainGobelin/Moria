@@ -150,7 +150,7 @@ func cleanFloor():
 		n.free()
 	for c in Ref.currentLevel.chests.get_children():
 		c.free()
-	GLOBAL.chests.clear()
+	GLOBAL.clearChests()
 	for t in Ref.currentLevel.traps.get_children():
 		t.free()
 	GLOBAL.trapsByPos.clear()
