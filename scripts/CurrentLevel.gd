@@ -208,10 +208,8 @@ func isCellFree(cell, ignoreChar: bool = true):
 	for m in allies.get_children():
 		if cell == m.pos:
 			return [false, "monster", m, true, false]
-	for cIdx in GLOBAL.chests.keys():
-		var chest = GLOBAL.chests[cIdx]
-		if cell == chest[GLOBAL.CH_POS]:
-			return [false, "chest", cIdx, true, false]
+	if GLOBAL.chestByPos.has(cell):
+		return [false, "chest", GLOBAL.chestByPos[cell], true, false]
 	if dungeon.get_cellv(cell) == GLOBAL.GRID_ID:
 		return [false, "grid", null, true, true]
 	if dungeon.get_cellv(cell) == GLOBAL.PASS_ID:
@@ -297,7 +295,7 @@ func addChest(cell: Vector2, rarityBonus: int, forceLockChance: float = 0.35, fo
 	var chest = chestScene.instance()
 	chests.add_child(chest)
 	chest.init(cell)
-	GLOBAL.chests[chest.get_instance_id()] = [cell, [], false, 0]
+	GLOBAL.addChest(chest.get_instance_id(), [cell, [], false, 0])
 	if randf() < forceLockChance:
 		GLOBAL.chests[chest.get_instance_id()][GLOBAL.CH_LOCKED] = GLOBAL.DC_LOCK_CHEST + WorldHandler.getGlobalDc()
 	var quantity = randi() % 3 + 1
