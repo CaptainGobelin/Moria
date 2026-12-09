@@ -34,7 +34,7 @@ func close():
 	for item in GLOBAL.chests[chestId][GLOBAL.CH_CONTENT]:
 		GLOBAL.dropItemOnFloor(item, instance_from_id(chestId).pos)
 	instance_from_id(chestId).queue_free()
-	GLOBAL.chests.erase(chestId)
+	GLOBAL.removeChest(chestId)
 	visible = false
 	Ref.currentLevel.visible = true
 	GLOBAL.currentMode = GLOBAL.MODE_NORMAL
