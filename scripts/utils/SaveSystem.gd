@@ -349,7 +349,7 @@ func loadGlobals(dict: Dictionary):
 	GLOBAL.clearTraps()
 	for t in dict["traps"].values():
 		var trap = trapScene.instance()
-		traps.add_child(trap)
+		Ref.currentLevel.traps.add_child(trap)
 		trap.init(t[0], t[1], t[3], t[4])
 		GLOBAL.addTrap(trap.get_instance_id(), [t[0], t[1], t[2], t[3], t[4]])
 	GLOBAL.hiddenDoors = dict["hiddenDoors"]

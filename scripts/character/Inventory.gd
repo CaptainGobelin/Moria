@@ -269,7 +269,6 @@ func switchTalisman(idx: int):
 	get_parent().stats.computeStats()
 
 func unequipTalisman(idx: int, renewStats: bool = true):
-	var item = GLOBAL.items[idx]
 	if currentTalismans.x == idx:
 		EnchantEngine.removeEnchant(get_parent(), currentTalismans.x)
 		currentTalismans.x = currentTalismans.y

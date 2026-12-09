@@ -7,6 +7,7 @@ onready var mask = get_node("Mask")
 var pos: Vector2
 
 func init(trapType: int, trapPos: Vector2, toHide: bool = true, toTrigger: bool = false):
+	pos = trapPos
 	position = pos * 9
 	sprite.frame = Data.traps[trapType][Data.TR_ICON]
 	sprite.visible = false
