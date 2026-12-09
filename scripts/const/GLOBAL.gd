@@ -179,6 +179,11 @@ func clearChests():
 	chests.clear()
 	chestByPos.clear()
 
+func getChestByPos(cell: Vector2):
+	if !chestByPos.has(cell):
+		return null
+	return chests[chestByPos[cell]]
+
 # Statuses
 const ST_NAME = 0
 const ST_ICON = 1
