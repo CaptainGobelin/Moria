@@ -23,6 +23,7 @@ var skipNextTurn = false
 var allies: Array = []
 var buffCD = 0
 var abilitiesCD: Dictionary = {}
+var previousTargetId: int = -1
 
 func spawn(monsterType: int, cell: Vector2, fromSave: bool = false):
 	type = monsterType
@@ -62,9 +63,9 @@ func takeTurn():
 			wander()
 			return
 		"awake":
+			var currentTarget = chooseTarget()
 			if bossAI != null:
-				#TODO attack also invocations
-				if bossAI.execute(Ref.character):
+				if bossAI.execute(currentTarget):
 					return
 			if randf() < 0.25:
 				if healAction():
@@ -74,12 +75,11 @@ func takeTurn():
 					buffCD = 10
 					return
 			#var rangeToChar = Utils.dist(pos, Ref.character.pos)
-			if ignore(Ref.character):
+			if ignore(currentTarget):
 				wander()
 			else:
-				var losToChar = Ref.currentLevel.canTarget(pos, Ref.character.pos)
-				#TODO attack also invocations
-				attack(Ref.character, losToChar)
+				var losToChar = Ref.currentLevel.canTarget(pos, currentTarget.pos)
+				attack(currentTarget, losToChar)
 		"help": # Allies behavior
 			if Utils.dist(Ref.character.pos, pos) > 9:
 				moveTo(Ref.character)
@@ -329,3 +329,7 @@ func ignore(entity) -> bool:
 	if entity.statuses.has(Data.STATUS_INVISIBLE):
 		return randf() < 0.33
 	return false
+
+func chooseTarget():
+	previousTargetId = Ref.character.get_instance_id()
+	return Ref.character
