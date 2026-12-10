@@ -22,6 +22,6 @@ func disable():
 	sprite.visible = true
 	mask.visible = false
 
-func reveal(playEffect: bool = true):
+func reveal():
 	sprite.visible = true
 	mask.visible = false
