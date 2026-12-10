@@ -8,6 +8,7 @@ onready var actions = get_node("Actions")
 onready var bodySprite = get_node("BodySprite")
 onready var mask = get_node("Mask")
 onready var status = "sleep"
+onready var bossAI = get_node_or_null("BossAI")
 
 const bossNeighbors = [
 	Vector2(-1, 0), Vector2(-1, 1), Vector2(0, -1), Vector2(1, -1),
@@ -61,9 +62,9 @@ func takeTurn():
 			wander()
 			return
 		"awake":
-			if has_node("BossAI"):
+			if bossAI != null:
 				#TODO attack also invocations
-				if get_node("BossAI").execute(Ref.character):
+				if bossAI.execute(Ref.character):
 					return
 			if randf() < 0.25:
 				if healAction():
@@ -190,11 +191,11 @@ func moveTo(entity) -> bool:
 	var path = Ref.game.pathfinder.a_star_entities(self, entity, 20)
 	if path == null or !Data.monsters[type][Data.MO_MOVE]:
 		if isBoss and entity.is_in_group("Character"):
-			get_node("BossAI").cannotReach()
+			bossAI.cannotReach()
 		return false
 	setPosition(path[1])
-	if has_node("BossAI"):
-		get_node("BossAI").trollHasMoved = true
+	if bossAI != null:
+		bossAI.trollHasMoved = true
 	return true
 
 func moveStep(d: Vector2) -> bool:
@@ -231,7 +232,7 @@ func takeHit(source, dmgDices: Array, saved: bool = false, bypassProt: int = 0, 
 	realDmg = StatusEngine.decreaseStatusRanks(self, realDmg, Data.STATUS_SHIELD)
 	if type == Data.MO_BO_TROLL:
 		if GeneralEngine.hasDamageType(dmgDices, [Data.DMG_FIRE]) or bypassProt > 9000:
-			get_node("BossAI").disableTrollRegen()
+			bossAI.disableTrollRegen()
 	stats.currentHp -= realDmg
 	Ref.ui.writeMonsterTakeHit(stats.entityName, realDmg)
 	if isBoss:
