@@ -15,6 +15,9 @@ const bossNeighbors = [
 	Vector2(2, 0), Vector2(2, 1), Vector2(0, 2), Vector2(1, 2)
 ]
 
+const NO_TARGET = -2
+const CHAR_TARGET = -1
+
 var isBoss: bool = false
 var tags: Array = []
 var statuses: Dictionary = {}
@@ -23,7 +26,7 @@ var skipNextTurn = false
 var allies: Array = []
 var buffCD = 0
 var abilitiesCD: Dictionary = {}
-var previousTargetId: int = -1
+var previousTargetId: int = NO_TARGET
 
 func spawn(monsterType: int, cell: Vector2, fromSave: bool = false):
 	type = monsterType
@@ -331,5 +334,5 @@ func ignore(entity) -> bool:
 	return false
 
 func chooseTarget():
-	previousTargetId = Ref.character.get_instance_id()
+	previousTargetId = CHAR_TARGET
 	return Ref.character
