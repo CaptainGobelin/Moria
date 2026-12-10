@@ -157,7 +157,7 @@ func attack(entity, los: Array):
 
 func isContact(entity, testPos: Vector2 = pos) -> bool:
 	if entity.is_in_group("Boss"):
-		return entity.isContact(self, testPos)
+		return bossNeighbors.has(testPos - entity.pos)
 	if isBoss:
 		return bossNeighbors.has(entity.pos - testPos)
 	return Utils.dist(testPos, entity.pos) == 1
