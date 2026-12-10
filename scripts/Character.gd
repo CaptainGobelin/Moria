@@ -42,7 +42,7 @@ func setPosition(newPos):
 
 func isContact(entity, testPos: Vector2 = pos) -> bool:
 	if entity.is_in_group("Boss"):
-		return entity.isContact(self, testPos)
+		return entity.bossNeighbors.has(testPos - entity.pos)
 	return Utils.dist(testPos, entity.pos) == 1
 
 func move(movement):
