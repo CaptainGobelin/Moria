@@ -7,6 +7,7 @@ onready var trapScene = preload("res://scenes/Trap.tscn")
 onready var npcScene = preload("res://scenes/Npc.tscn")
 
 var filePath = "res://usr/"
+var idMap: Dictionary = {}
 
 func createFolder():
 	var directory = Directory.new()
@@ -34,6 +35,7 @@ func saveGame():
 	file.close()
 
 func loadGame(charName: String):
+	idMap.clear()
 	Ref.game.cleanFloor()
 	for a in Ref.currentLevel.allies.get_children():
 		GLOBAL.monstersByPosition.erase(a.pos)
@@ -50,12 +52,14 @@ func loadGame(charName: String):
 	loadMap(file.get_var(true))
 	loadMonsters(file.get_var(true))
 	loadAllies(file.get_var(true))
+	remapTargets()
 	loadNpcs(file.get_var(true))
 	loadCharacter(file.get_var(true))
 	loadLevelBuffer(file.get_var(true))
 	loadEngine(file.get_var(true))
 	loadUI(file.get_var(true))
 	file.close()
+	idMap.clear()
 
 func saveItemGenerator() -> Dictionary:
 	return {
@@ -216,8 +220,6 @@ func saveMonsters() -> Dictionary:
 
 func loadMonsters(dict: Dictionary):
 	var alliesOldIds: Dictionary = {}
-	var targetsOldIds: Dictionary = {}
-	var reverseIds: Dictionary = {}
 	for m in dict["monsters"]:
 		var monster = Ref.currentLevel.instanceMonster(m["type"])
 		Ref.currentLevel.monsters.add_child(monster)
@@ -239,8 +241,8 @@ func loadMonsters(dict: Dictionary):
 		monster.stats.currentHp = m["currentHp"]
 		monster.abilitiesCD = m["abilitiesCD"]
 		alliesOldIds[monster.get_instance_id()] = m["allies"]
-		targetsOldIds[monster.get_instance_id()] = m["previousTargetId"]
-		reverseIds[m["id"]] = monster
+		monster.previousTargetId = m["previousTargetId"]
+		idMap[m["id"]] = monster.get_instance_id()
 		if monster.isBoss:
 			Ref.ui.bossBar.init(monster)
 			monster.bossAI.oldCharDist = m["bossAI"]["oldCharDist"]
@@ -248,14 +250,15 @@ func loadMonsters(dict: Dictionary):
 			monster.bossAI.trollRageCharges = m["bossAI"]["trollRageCharges"]
 	for monster in Ref.currentLevel.monsters.get_children():
 		for allyId in alliesOldIds[monster.get_instance_id()]:
-			monster.allies.append(reverseIds[allyId])
-		match targetsOldIds[monster.get_instance_id()]:
-			Monster.NO_TARGET:
-				monster.previousTargetId = Monster.NO_TARGET
-			Monster.CHAR_TARGET:
-				monster.previousTargetId = Monster.CHAR_TARGET
-			_:
-				monster.previousTargetId = reverseIds[targetsOldIds[monster.get_instance_id()]]
+			monster.allies.append(instance_from_id(idMap[allyId]))
+
+func remapTargets():
+	for monster in Ref.currentLevel.monsters.get_children():
+		if monster.previousTargetId >= 0:
+			monster.previousTargetId = idMap[monster.previousTargetId]
+	for monster in Ref.currentLevel.allies.get_children():
+		if monster.previousTargetId >= 0:
+			monster.previousTargetId = idMap[monster.previousTargetId]
 
 func saveAllies() -> Dictionary:
 	var result = []
@@ -277,7 +280,9 @@ func saveAllies() -> Dictionary:
 				"heals": m.actions.heals,
 				"selfBuffs": m.actions.selfBuffs,
 				"selfHeals": m.actions.selfHeals,
-			}
+			},
+			"abilitiesCD": m.abilitiesCD,
+			"previousTargetId": m.previousTargetId
 		})
 	return {
 		"allies": result
@@ -303,6 +308,8 @@ func loadAllies(dict: Dictionary):
 		monster.actions.selfHeals = m["actions"]["selfHeals"]
 		monster.stats.computeStats()
 		monster.stats.currentHp = m["currentHp"]
+		monster.abilitiesCD = m["abilitiesCD"]
+		monster.previousTargetId = m["previousTargetId"]
 
 func saveNpcs() -> Dictionary:
 	var result = []
