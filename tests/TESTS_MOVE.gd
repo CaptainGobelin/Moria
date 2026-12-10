@@ -193,7 +193,7 @@ func assert_trap_hidden(testId: int, pos: Vector2):
 	assert(GLOBAL.getTrapByPos(pos)[GLOBAL.TR_HIDDEN])
 
 func assert_trap_triggered(testId: int, pos: Vector2):
-	assert(!GLOBAL.getTrapByPos(pos)[GLOBAL.TR_TRIGGERED])
+	assert(GLOBAL.getTrapByPos(pos)[GLOBAL.TR_TRIGGERED])
 
 func assert_trap_revealed(testId: int, pos: Vector2):
 	assert(!GLOBAL.getTrapByPos(pos)[GLOBAL.TR_HIDDEN])
