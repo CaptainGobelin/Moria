@@ -12,7 +12,9 @@ func execute(target) -> bool:
 	match boss.type:
 		Data.MO_BO_TROLL:
 			checkRegenState()
-			return trollExecute(target)
+			var result = trollExecute(target)
+			trollHasMoved = false
+			return result
 	return false
 
 # Action to prevent cheesing boss due to their size
