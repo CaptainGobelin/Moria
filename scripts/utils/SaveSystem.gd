@@ -184,9 +184,9 @@ func saveMonsters() -> Dictionary:
 			allies.append(a.get_instance_id())
 		var bossAI = {}
 		if m.isBoss:
-			bossAI["oldCharDist"]: m.bossAI.oldCharDist
-			bossAI["trollHasMoved"]: m.bossAI.trollHasMoved
-			bossAI["trollRageCharges"]: m.bossAI.trollRageCharges
+			bossAI["oldCharDist"] = m.bossAI.oldCharDist
+			bossAI["trollHasMoved"] = m.bossAI.trollHasMoved
+			bossAI["trollRageCharges"] = m.bossAI.trollRageCharges
 		result.append({
 			"id": m.get_instance_id(),
 			"type": m.type,
@@ -240,9 +240,9 @@ func loadMonsters(dict: Dictionary):
 		reverseIds[m["id"]] = monster
 		if monster.isBoss:
 			Ref.ui.bossBar.init(monster)
-			monster.bossAI.oldCharDist = dict["bossAI"]["oldCharDist"]
-			monster.bossAI.trollHasMoved = dict["bossAI"]["trollHasMoved"]
-			monster.bossAI.trollRageCharges = dict["bossAI"]["trollRageCharges"]
+			monster.bossAI.oldCharDist = m["bossAI"]["oldCharDist"]
+			monster.bossAI.trollHasMoved = m["bossAI"]["trollHasMoved"]
+			monster.bossAI.trollRageCharges = m["bossAI"]["trollRageCharges"]
 	for monster in Ref.currentLevel.monsters.get_children():
 		for allyId in alliesOldIds[monster.get_instance_id()]:
 			monster.allies.append(reverseIds[allyId])
