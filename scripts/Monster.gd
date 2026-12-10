@@ -62,7 +62,6 @@ func takeTurn():
 			return
 		"awake":
 			if has_node("BossAI"):
-				get_node("BossAI").trollHasMoved = false
 				#TODO attack also invocations
 				if get_node("BossAI").execute(Ref.character):
 					return
