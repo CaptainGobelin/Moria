@@ -133,7 +133,7 @@ const tests = {
 		["ui_up", "ui_up", "ui_up", "ui_up", "ui_up", "ui_up", "ui_up", "ui_up",
 		["assert_trap_hidden", Vector2(10, 3)], "ui_up",
 		["assert_last_printed", "writeCharacterTakeHit"],
-		["assert_no_trap", Vector2(10, 3)]]
+		["assert_trap_triggered", Vector2(10, 3)]]
 	],
 	13: [
 		"Attack contact creature",
@@ -190,13 +190,13 @@ func assert_one_hidden_door(testId: int):
 	assert(GLOBAL.hiddenDoors.size() == 1)
 
 func assert_trap_hidden(testId: int, pos: Vector2):
-	assert(GLOBAL.getTrapByPos(pos).hidden)
+	assert(GLOBAL.getTrapByPos(pos)[GLOBAL.TR_HIDDEN])
 
-func assert_no_trap(testId: int, pos: Vector2):
-	assert(!GLOBAL.trapsByPos.has(pos))
+func assert_trap_triggered(testId: int, pos: Vector2):
+	assert(!GLOBAL.getTrapByPos(pos)[GLOBAL.TR_TRIGGERED])
 
 func assert_trap_revealed(testId: int, pos: Vector2):
-	assert(!GLOBAL.getTrapByPos(pos).hidden)
+	assert(!GLOBAL.getTrapByPos(pos)[GLOBAL.TR_HIDDEN])
 
 func assert_creature_sleep(testId: int, pos: Vector2):
 	assert(GLOBAL.getMonsterByPos(pos).status == "sleep")
