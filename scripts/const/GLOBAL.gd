@@ -204,9 +204,8 @@ var statuses: Dictionary = {}
 # Traps
 const TR_POS = 0
 const TR_TYPE = 1
-const TR_NAME = 2
-const TR_HIDDEN = 3
-const TR_TRIGGERED = 4
+const TR_HIDDEN = 2
+const TR_TRIGGERED = 3
 var traps: Dictionary = {}
 var trapsByPos: Dictionary = {}
 
