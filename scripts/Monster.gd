@@ -31,11 +31,11 @@ func spawn(monsterType: int, cell: Vector2, fromSave: bool = false):
 	if not fromSave:
 		stats.init(type)
 		actions.init(type)
+		if Data.monsterStatuses.has(monsterType):
+			for s in Data.monsterStatuses[monsterType]:
+				StatusEngine.addStatus(self, Data.statusPrefabs[s].duplicate(true))
 	if Data.monsterTags.has(monsterType):
 		tags = Data.monsterTags[monsterType]
-	if Data.monsterStatuses.has(monsterType):
-		for s in Data.monsterStatuses[monsterType]:
-			StatusEngine.addStatus(self, Data.statusPrefabs[s].duplicate(true))
 	if isBoss:
 		Ref.ui.bossBar.init(self)
 
