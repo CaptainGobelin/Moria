@@ -160,6 +160,7 @@ func cleanFloor():
 		GLOBAL.items.erase(i)
 	GLOBAL.itemsOnFloor.clear()
 	Ref.currentLevel.isBossRoom = false
+	Ref.ui.bossBar.disable()
 	setAutoExplore(false)
 
 func testFloor():
