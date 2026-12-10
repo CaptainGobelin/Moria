@@ -553,6 +553,12 @@ static func hasTag(entity, tag: int) -> bool:
 		return true
 	return false
 
+static func isBoss(type: int) -> bool:
+	if monsterTags.has(type):
+		if monsterTags[type].has(TAG_BOSS):
+			return true
+	return false
+
 func monstersReader():
 	var statsCsv = Utils.csvToDict("MONSTER_STATS.csv")
 	var monstersCsv = Utils.csvToDict("MONSTERS.csv")
