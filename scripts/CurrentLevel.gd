@@ -253,15 +253,16 @@ func placeCharacter(pos: Vector2 = Vector2(-1,-1)):
 		pos = getRandomFreeCell()
 	Ref.character.setPosition(pos)
 
+func instanceMonster(idx: int) -> Monster:
+	if Data.isBoss(idx):
+		return bossScene.instance()
+	return monsterScene.instance()
+
 func spawnMonster(idx: int = 0, pos = null, isAllied: bool = false):
 	var cell = pos
 	if cell == null:
 		cell = getRandomFreeCell()
-	var monster
-	if idx == Data.MO_BO_TROLL:
-		monster = bossScene.instance()
-	else:
-		monster = monsterScene.instance()
+	var monster = instanceMonster(idx)
 	if isAllied:
 		allies.add_child(monster)
 		monster.status = "help"
