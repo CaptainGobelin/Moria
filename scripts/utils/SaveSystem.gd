@@ -351,7 +351,7 @@ func loadGlobals(dict: Dictionary):
 		var trap = trapScene.instance()
 		Ref.currentLevel.traps.add_child(trap)
 		trap.init(t[GLOBAL.TR_TYPE], t[GLOBAL.TR_POS], t[GLOBAL.TR_HIDDEN], t[GLOBAL.TR_TRIGGERED])
-		GLOBAL.addTrap(trap.get_instance_id(), [t[0], t[1], t[2], t[3]])
+		GLOBAL.addTrap(trap.get_instance_id(), t)
 	GLOBAL.hiddenDoors = dict["hiddenDoors"]
 	GLOBAL.lockedDoors = dict["lockedDoors"]
 	GLOBAL.testedDoors = dict["testedDoors"]
