@@ -22,7 +22,7 @@ func init(entity):
 	var boss = Data.monsters[bossId]
 	nameLabel.text = boss[Data.MO_NAME]
 	lifeBar.max_value = boss[Data.MO_HP]
-	lifeBar.value = boss[Data.MO_HP]
+	lifeBar.value = entity.stats.currentHp
 	lifeBar.tick_count = 1 + (boss[Data.MO_HP] / 10)
 	fragmentsContainer.scale.x = float(lifeBar.rect_size.x) / float(boss[Data.MO_HP])
 	animator.play("Init")
