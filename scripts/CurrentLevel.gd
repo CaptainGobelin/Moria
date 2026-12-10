@@ -319,7 +319,7 @@ func placeTrap(pos: Vector2, idx: int = Data.TR_DART):
 	var trap = trapScene.instance()
 	traps.add_child(trap)
 	trap.init(idx, pos)
-	GLOBAL.addTrap(trap.get_instance_id(), [pos, idx, Data.traps[idx][Data.TR_NAME], true, false])
+	GLOBAL.addTrap(trap.get_instance_id(), [pos, idx, true, false])
 
 func getLootMessage(cell):
 	var lootList = GLOBAL.getItemList(cell)
