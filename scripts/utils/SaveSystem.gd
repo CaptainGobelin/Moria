@@ -255,10 +255,16 @@ func loadMonsters(dict: Dictionary):
 func remapTargets():
 	for monster in Ref.currentLevel.monsters.get_children():
 		if monster.previousTargetId >= 0:
-			monster.previousTargetId = idMap[monster.previousTargetId]
+			if idMap.has(monster.previousTargetId):
+				monster.previousTargetId = idMap[monster.previousTargetId]
+			else:
+				monster.previousTargetId = Monster.NO_TARGET
 	for monster in Ref.currentLevel.allies.get_children():
 		if monster.previousTargetId >= 0:
-			monster.previousTargetId = idMap[monster.previousTargetId]
+			if idMap.has(monster.previousTargetId):
+				monster.previousTargetId = idMap[monster.previousTargetId]
+			else:
+				monster.previousTargetId = Monster.NO_TARGET
 
 func saveAllies() -> Dictionary:
 	var result = []
@@ -310,6 +316,7 @@ func loadAllies(dict: Dictionary):
 		monster.stats.currentHp = m["currentHp"]
 		monster.abilitiesCD = m["abilitiesCD"]
 		monster.previousTargetId = m["previousTargetId"]
+		idMap[m["id"]] = monster.get_instance_id()
 
 func saveNpcs() -> Dictionary:
 	var result = []
