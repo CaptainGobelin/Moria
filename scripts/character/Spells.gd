@@ -1,5 +1,7 @@
 extends Node
 
+const SPECIALIZATION_MODIFIER = 0.3
+
 var spells = []
 var spellsUses = {}
 var schoolSaves = [0, 0, 0, 0, 0]
