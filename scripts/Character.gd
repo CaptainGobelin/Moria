@@ -359,9 +359,7 @@ func rest():
 	stats.updateHp(stats.hpMax)
 	fatigue.refresh()
 	for s in spells.spellsUses.keys():
-		var school = Data.spells[s][Data.SP_SCHOOL]
-		var rank = spells.getSpellRank(school)
-		spells.spellsUses[s] = Data.spells[s][Data.SP_USES][rank]
+		spells.spellsUses[s] = spells.getSpellMaxUses(s)
 
 func refreshMapPosition():
 	position = 9 * pos
