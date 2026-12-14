@@ -49,24 +49,32 @@ func addFeat(feat: int):
 			masteries[Data.SK_DIV] = 1
 			masteries[Data.SK_CONJ] = 1
 			masteries[Data.SK_ENCH] = 0
+			Ref.character.spells.favoriteSchool = Data.SC_ABJURATION
+			Ref.character.spells.oppositeSchool = Data.SC_ENCHANTMENT
 			return improve(Data.SK_ABJ, true)
 		Data.FEAT_CONJURER:
 			masteries[Data.SK_ABJ] = 0
 			masteries[Data.SK_DIV] = 1
 			masteries[Data.SK_CONJ] = 2
 			masteries[Data.SK_ENCH] = 1
+			Ref.character.spells.favoriteSchool = Data.SC_CONJURATION
+			Ref.character.spells.oppositeSchool = Data.SC_ABJURATION
 			return improve(Data.SK_CONJ, true)
 		Data.FEAT_DIVINER:
 			masteries[Data.SK_ABJ] = 1
 			masteries[Data.SK_DIV] = 2
 			masteries[Data.SK_CONJ] = 0
 			masteries[Data.SK_ENCH] = 1
+			Ref.character.spells.favoriteSchool = Data.SC_DIVINATION
+			Ref.character.spells.oppositeSchool = Data.SC_CONJURATION
 			return improve(Data.SK_DIV, true)
 		Data.FEAT_ENCHANTER:
 			masteries[Data.SK_ABJ] = 1
 			masteries[Data.SK_DIV] = 0
 			masteries[Data.SK_CONJ] = 1
 			masteries[Data.SK_ENCH] = 2
+			Ref.character.spells.favoriteSchool = Data.SC_ENCHANTMENT
+			Ref.character.spells.oppositeSchool = Data.SC_DIVINATION
 			return improve(Data.SK_ENCH, true)
 		Data.FEAT_SPHERE_WAR:
 			masteries[Data.SK_ABJ] = 2
