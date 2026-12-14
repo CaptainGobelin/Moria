@@ -90,4 +90,7 @@ func selectSpell(idx: int):
 	var school = Data.spells[idx][Data.SP_SCHOOL]
 	var saveCap = Ref.character.spells.getSavingThrow(school)
 	var rank = Ref.character.spells.getSpellRank(school)
-	descriptor.selectSpell(idx, rank, saveCap)
+	var uses = []
+	for i in range(3):
+		uses.append(Ref.character.spells.getSpellMaxUses(idx, i)
+	descriptor.selectSpell(idx, rank, saveCap, uses)
