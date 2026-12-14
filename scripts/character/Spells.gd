@@ -3,6 +3,8 @@ extends Node
 var spells = []
 var spellsUses = {}
 var schoolSaves = [0, 0, 0, 0, 0]
+var favoriteSchool: int = -1
+var oppositeSchool: int = -1
 
 func getSavingThrow(school: int):
 	return schoolSaves[school]
@@ -51,6 +53,17 @@ func getSpellsRows():
 	var result = []
 	for s in spells:
 		var current = Data.spells[s]
+
+func getSpellMaxUses(idx: int, rank: int = -1) -> int:
+	var school = Data.spells[idx][Data.SP_SCHOOL]
+	if rank == -1:
+		rank = getSpellRank(school)
+	var uses = Data.spells[idx][Data.SP_USES][rank]
+	if school == favoriteSchool:
+		return int(ceil(uses * (1 + SPECIALIZATION_MODIFIER)))
+	if school == oppositeSchool:
+		return int(ceil(uses * (1 - SPECIALIZATION_MODIFIER)))
+	return uses
 		var key = Ref.character.shortcuts.getKey(s, GLOBAL.SP_TYPE)
 		var maxUses = current[Data.SP_USES][getSpellRank(Data.spells[s][Data.SP_SCHOOL])]
 		result.append([s, current[Data.SP_NAME], current[Data.SP_ICON], spellsUses[s], maxUses, key])
