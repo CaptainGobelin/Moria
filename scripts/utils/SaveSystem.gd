@@ -129,6 +129,8 @@ func saveCharacter() -> Dictionary:
 		"spells": {
 			"spells": Ref.character.spells.spells,
 			"spellsUses": Ref.character.spells.spellsUses,
+			"favoriteSchool": Ref.character.spells.favoriteSchool,
+			"oppositeSchool": Ref.character.spells.oppositeSchool,
 		},
 		"skills": {
 			"feats": Ref.character.skills.feats,
@@ -168,6 +170,8 @@ func loadCharacter(dict: Dictionary):
 	Ref.character.stats.level = dict["stats"]["level"]
 	Ref.character.spells.spells = dict["spells"]["spells"]
 	Ref.character.spells.spellsUses = dict["spells"]["spellsUses"]
+	Ref.character.spells.favoriteSchool = dict["spells"]["favoriteSchool"]
+	Ref.character.spells.oppositeSchool = dict["spells"]["oppositeSchool"]
 	Ref.character.skills.feats = dict["skills"]["feats"]
 	Ref.character.skills.ftp = dict["skills"]["ftp"]
 	Ref.character.skills.skills = dict["skills"]["skills"]
