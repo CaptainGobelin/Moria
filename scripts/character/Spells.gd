@@ -65,7 +65,7 @@ func getSpellMaxUses(idx: int, rank: int = -1) -> int:
 		rank = getSpellRank(school)
 	var uses = Data.spells[idx][Data.SP_USES][rank]
 	if school == favoriteSchool:
-		return int(ceil(uses * (1 + SPECIALIZATION_MODIFIER)))
+		return int(floor(uses * (1 + SPECIALIZATION_MODIFIER)))
 	if school == oppositeSchool:
-		return int(ceil(uses * (1 - SPECIALIZATION_MODIFIER)))
+		return int(floor(uses * (1 - SPECIALIZATION_MODIFIER)))
 	return uses
