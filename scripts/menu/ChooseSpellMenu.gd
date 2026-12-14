@@ -92,5 +92,5 @@ func selectSpell(idx: int):
 	var rank = Ref.character.spells.getSpellRank(school)
 	var uses = []
 	for i in range(3):
-		uses.append(Ref.character.spells.getSpellMaxUses(idx, i)
+		uses.append(Ref.character.spells.getSpellMaxUses(idx, i))
 	descriptor.selectSpell(idx, rank, saveCap, uses)
