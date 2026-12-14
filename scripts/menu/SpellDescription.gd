@@ -10,8 +10,8 @@ onready var icon = get_node("Icon")
 
 var spellId: int
 
-func selectSpell(idx: int, rank: int = 0, saveCap: int = 0):
-	generateDescription(idx, rank)
+func selectSpell(idx: int, rank: int = 0, saveCap: int = 0, uses: Array = []):
+	generateDescription(idx, rank, uses)
 	spellName.text = Data.spells[idx][Data.SP_NAME]
 	spellUses.text = getSpellUses(Data.spells[idx][Data.SP_USES][rank])
 	spellSave.text = getSpellSave(Data.spells[idx][Data.SP_SAVE], saveCap)
@@ -20,7 +20,7 @@ func selectSpell(idx: int, rank: int = 0, saveCap: int = 0):
 	icon.visible = true
 	empty.visible = false
 
-func generateDescription(idx: int, rank: int = 0, saveCap: int = 0):
+func generateDescription(idx: int, rank: int = 0, uses: Array = []):
 	spellId = idx
 	var d: String = "[fill]" + Data.spellDescriptions[spellId][0] + "\n"
 	for i in range(Data.spells[spellId][Data.SP_LVL], 4):
@@ -33,6 +33,9 @@ func generateDescription(idx: int, rank: int = 0, saveCap: int = 0):
 		d += Data.spellDescriptions[spellId][i]
 		d += "[/color]"
 	d += "[/fill]"
+	if not uses.empty():
+		for r in range(3):
+			d = d.replace("%%USES_" + String(r + 1), uses[r])
 	description.bbcode_text = replacePlaceholders(d, spellId)
 
 func blank():
