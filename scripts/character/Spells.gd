@@ -54,8 +54,7 @@ func getSpellsRows():
 	for s in spells:
 		var current = Data.spells[s]
 		var key = Ref.character.shortcuts.getKey(s, GLOBAL.SP_TYPE)
-		var maxUses = current[Data.SP_USES][getSpellRank(Data.spells[s][Data.SP_SCHOOL])]
-		result.append([s, current[Data.SP_NAME], current[Data.SP_ICON], spellsUses[s], maxUses, key])
+		result.append([s, current[Data.SP_NAME], current[Data.SP_ICON], spellsUses[s], getSpellMaxUses(s), key])
 	return result
 
 func getSpellMaxUses(idx: int, rank: int = -1) -> int:
