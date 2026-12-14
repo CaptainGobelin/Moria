@@ -68,7 +68,10 @@ func select(index):
 	var school = Data.spells[selected][Data.SP_SCHOOL]
 	var saveCap = Ref.character.spells.getSavingThrow(school)
 	var rank = Ref.character.spells.getSpellRank(school)
-	get_parent().descriptor.selectSpell(selected, rank, saveCap)
+	var uses = []
+	for i in range(3):
+		uses.append(Ref.character.spells.getSpellMaxUses(selected, i)
+	get_parent().descriptor.selectSpell(selected, rank, saveCap, uses)
 
 func selectNext():
 	if (currentIndex + currentStartIndex) >= (maxIndex - 1):
